@@ -8,11 +8,16 @@ import { LoginPage } from '../pages/auth/LoginPage'
 import { RegisterPage } from '../pages/auth/RegisterPage'
 import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage'
 import { VerifyEmailPage } from '../pages/auth/VerifyEmailPage'
+import { ClassDetailPage } from '../pages/ClassDetailPage'
+import { ClassesPage } from '../pages/ClassesPage'
+import { GuardiansPage } from '../pages/GuardiansPage'
 import { HomePage } from '../pages/HomePage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { OrganizationPage } from '../pages/OrganizationPage'
 import { RoomsPage } from '../pages/RoomsPage'
 import { StatusPage } from '../pages/StatusPage'
+import { StudentDetailPage } from '../pages/StudentDetailPage'
+import { StudentsPage } from '../pages/StudentsPage'
 import { TeachersPage } from '../pages/TeachersPage'
 
 export const routes = [
@@ -35,9 +40,22 @@ export const routes = [
       { path: 'status', element: <StatusPage /> },
       { element: <RequireAuth />, children: [{ index: true, element: <HomePage /> }] },
       {
+        element: <RequireAuth roles={['OWNER', 'TEACHER', 'PARENT', 'STUDENT']} />,
+        children: [{ path: 'students/:id', element: <StudentDetailPage /> }],
+      },
+      {
+        element: <RequireAuth roles={['OWNER', 'TEACHER']} />,
+        children: [
+          { path: 'classes', element: <ClassesPage /> },
+          { path: 'classes/:id', element: <ClassDetailPage /> },
+          { path: 'students', element: <StudentsPage /> },
+        ],
+      },
+      {
         element: <RequireAuth roles={['OWNER']} />,
         children: [
           { path: 'organization', element: <OrganizationPage /> },
+          { path: 'guardians', element: <GuardiansPage /> },
           { path: 'teachers', element: <TeachersPage /> },
           { path: 'rooms', element: <RoomsPage /> },
         ],

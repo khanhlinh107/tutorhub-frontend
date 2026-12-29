@@ -10,6 +10,15 @@ export function ErrorAlert({ error }: { error: unknown }) {
   )
 }
 
+/** Something the user should know before acting; not an error. */
+export function WarningAlert({ children }: { children: ReactNode }) {
+  return (
+    <p className="alert alert-warn" role="status">
+      {children}
+    </p>
+  )
+}
+
 export function SuccessAlert({ children }: { children: ReactNode }) {
   return (
     <p className="alert alert-ok" role="status">

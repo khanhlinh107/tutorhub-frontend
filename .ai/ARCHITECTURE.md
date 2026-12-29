@@ -7,6 +7,7 @@
   shared refresh and one retry. If another tab switched organization, the page reloads.
 - Route guards (`features/auth/guards.tsx`) and menus only hide screens; the backend enforces permissions.
 - Show errors with `getErrorMessage`, which translates the backend `code`. Add new codes to `MESSAGES`.
+- Shared list parts: `PagedList` + `useSearch` for server-paged search, `QueryState` for short lists.
 - Structure: `app/` (providers, router), `layouts/`, `pages/`, `features/<module>/` (hooks + API calls + components),
   `lib/`, `styles/`. Responsive from 360px.
 - Tests: Vitest + Testing Library; lint: oxlint.

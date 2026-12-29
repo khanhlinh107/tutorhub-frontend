@@ -19,22 +19,29 @@ export function AppLayout() {
         {/* A new organization or account starts with fresh screens and forms. */}
         <Outlet key={me?.membershipId ?? me?.id} />
       </main>
-      <footer className="app-footer">TutorHub MVP · v0.2.0</footer>
+      <footer className="app-footer">TutorHub MVP · v0.3.0</footer>
     </div>
   )
 }
 
 function menuFor(me: Me): { to: string; label: string }[] {
   if (me.role === 'SUPER_ADMIN') return [{ to: '/admin/organizations', label: 'Các đơn vị' }]
-  if (me.role !== 'OWNER') return []
+  if (me.role !== 'OWNER' && me.role !== 'TEACHER') return []
+  const shared = [
+    { to: '/classes', label: 'Lớp học' },
+    { to: '/students', label: 'Học sinh' },
+  ]
+  if (me.role === 'TEACHER') return shared
   return [
-    { to: '/organization', label: 'Đơn vị' },
+    ...shared,
+    { to: '/guardians', label: 'Phụ huynh' },
     ...(hasCenterFeatures(me.organization)
       ? [
           { to: '/teachers', label: 'Giáo viên' },
           { to: '/rooms', label: 'Phòng học' },
         ]
       : []),
+    { to: '/organization', label: 'Đơn vị' },
   ]
 }
 

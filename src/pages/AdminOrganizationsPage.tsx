@@ -2,6 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { useId, useState } from 'react'
 import { ErrorAlert, SuccessAlert } from '../components/Alert'
 import { Field } from '../components/Field'
+import { Pager } from '../components/Pager'
 import { adminApi, type OrganizationRow } from '../features/admin/api'
 import { MODEL_LABELS, PLAN_LABELS, type PlanCode } from '../features/auth/api'
 import { formatDate, readForm } from '../lib/form'
@@ -14,7 +15,6 @@ export function AdminOrganizationsPage() {
     queryFn: () => adminApi.organizations(page),
     placeholderData: keepPreviousData,
   })
-  const pages = query.data ? Math.max(1, Math.ceil(query.data.total / query.data.size)) : 1
 
   return (
     <>
@@ -53,24 +53,7 @@ export function AdminOrganizationsPage() {
                 </li>
               ))}
             </ul>
-            {pages > 1 && (
-              <div className="actions">
-                <button type="button" className="btn btn-secondary" disabled={page === 0} onClick={() => setPage(page - 1)}>
-                  Trang trước
-                </button>
-                <span>
-                  Trang {page + 1}/{pages}
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  disabled={page + 1 >= pages}
-                  onClick={() => setPage(page + 1)}
-                >
-                  Trang sau
-                </button>
-              </div>
-            )}
+            <Pager page={page} size={query.data.size} total={query.data.total} onChange={setPage} />
           </>
         )}
       </section>

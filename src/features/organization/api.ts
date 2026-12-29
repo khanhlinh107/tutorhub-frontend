@@ -10,6 +10,8 @@ export interface Organization {
   bankAccountNo: string | null
   bankAccountName: string | null
   plan: PlanSummary
+  /** What counts towards the plan limits. */
+  usage: { classes: number; students: number }
 }
 
 export interface OrganizationUpdate {

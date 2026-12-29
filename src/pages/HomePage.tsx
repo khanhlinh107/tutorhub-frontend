@@ -1,13 +1,24 @@
+import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
+import { QueryState } from '../components/QueryState'
 import { MODEL_LABELS, PLAN_LABELS, ROLE_LABELS } from '../features/auth/api'
 import { useAuth } from '../features/auth/authContext'
-import { hasCenterFeatures } from '../features/organization/api'
+import { hasCenterFeatures, organizationApi } from '../features/organization/api'
+import { studentApi } from '../features/students/api'
+import { StudentRow } from '../features/students/StudentRow'
 import { formatDate } from '../lib/form'
 
-const limit = (value: number | null) => (value === null ? 'Không giới hạn' : `Tối đa ${value}`)
+const usage = (used: number | undefined, limit: number | null) =>
+  `${used ?? '…'}${limit === null ? ' (không giới hạn)' : `/${limit}`}`
 
 export function HomePage() {
   const { me } = useAuth()
+  const details = useQuery({
+    queryKey: ['organization'],
+    queryFn: organizationApi.get,
+    enabled: me?.role === 'OWNER',
+    staleTime: 0, // the counts change on other pages
+  })
   if (!me) return null
   const { organization } = me
 
@@ -36,20 +47,23 @@ export function HomePage() {
                   </dd>
                 </div>
                 <div>
-                  <dt>Số lớp</dt>
-                  <dd>{limit(organization.plan.maxClasses)}</dd>
+                  <dt>Lớp chưa đóng</dt>
+                  <dd>{usage(details.data?.usage.classes, organization.plan.maxClasses)}</dd>
                 </div>
                 <div>
-                  <dt>Số học sinh</dt>
-                  <dd>{limit(organization.plan.maxStudents)}</dd>
+                  <dt>Học sinh</dt>
+                  <dd>{usage(details.data?.usage.students, organization.plan.maxStudents)}</dd>
                 </div>
               </>
             )}
           </dl>
           {me.role === 'OWNER' && (
             <div className="actions">
-              <Link to="/organization" className="btn">
-                Thiết lập đơn vị
+              <Link to="/classes" className="btn">
+                Lớp học
+              </Link>
+              <Link to="/students" className="btn btn-secondary">
+                Học sinh
               </Link>
               {hasCenterFeatures(organization) && (
                 <>
@@ -65,6 +79,32 @@ export function HomePage() {
           )}
         </section>
       )}
+      {(me.role === 'PARENT' || me.role === 'STUDENT') && <MyStudents isParent={me.role === 'PARENT'} />}
     </>
+  )
+}
+
+/** The backend returns only linked children, or the student's own profile. */
+function MyStudents({ isParent }: { isParent: boolean }) {
+  const query = useQuery({
+    queryKey: ['students', 'mine'],
+    queryFn: () => studentApi.search({ page: 0, size: 100 }),
+    select: (page) => page.items,
+  })
+  return (
+    <section className="card">
+      <h2>{isParent ? 'Con của bạn' : 'Hồ sơ của bạn'}</h2>
+      <QueryState query={query} empty="Chưa có hồ sơ nào được liên kết. Hãy liên hệ lớp học.">
+        {(items) => (
+          <ul className="list">
+            {items.map((student) => (
+              <li key={student.id}>
+                <StudentRow student={student} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </QueryState>
+    </section>
   )
 }

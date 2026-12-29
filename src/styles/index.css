@@ -9,6 +9,8 @@
   --color-ok-text: #13673a;
   --color-error-bg: #fde8e8;
   --color-error-text: #a12121;
+  --color-warn-bg: #fff3d6;
+  --color-warn-text: #7a4a00;
   --color-border: #e1e4ea;
   --radius: 10px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -103,6 +105,11 @@ body {
 .badge-ok {
   background: var(--color-ok-bg);
   color: var(--color-ok-text);
+}
+
+.badge-warn {
+  background: var(--color-warn-bg);
+  color: var(--color-warn-text);
 }
 
 .badge-error {
@@ -275,9 +282,19 @@ fieldset {
   margin-top: 12px;
 }
 
+.alert + .card,
+.alert + .actions {
+  margin-top: 16px;
+}
+
 .alert-error {
   background: var(--color-error-bg);
   color: var(--color-error-text);
+}
+
+.alert-warn {
+  background: var(--color-warn-bg);
+  color: var(--color-warn-text);
 }
 
 .alert-ok {
@@ -337,4 +354,29 @@ fieldset {
 .facts dd {
   margin: 0;
   font-weight: 600;
+}
+
+.app-main a:not(.btn) {
+  color: var(--color-primary);
+}
+
+.filters {
+  margin-bottom: 8px;
+}
+
+.card > .inline-form + .muted,
+.list + .actions,
+.list + form,
+.card > .muted + form,
+.card > .muted + .actions {
+  margin-top: 16px;
+}
+
+.card h3 {
+  margin: 20px 0 0;
+  font-size: 1rem;
+}
+
+.inline-form > .alert {
+  flex-basis: 100%;
 }
