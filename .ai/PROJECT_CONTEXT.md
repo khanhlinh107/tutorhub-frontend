@@ -6,7 +6,7 @@ MVP scope: 25 functional requirements (FR01–FR25), 22 UI groups, ~115 REST end
 - Roles: OWNER, TEACHER, PARENT, STUDENT, SUPER_ADMIN.
 - Multi-tenant: every business record belongs to an organization (`org_id`); the org is taken from the
   server-side auth context, never trusted from the client.
-- Plans (designed, not implemented): Free 0đ (2 classes, 60 students), Premium 99.000đ/month, Business 299.000đ/month (centers).
+- Plans (partly implemented, see the design): Free 0đ (2 classes, 60 students), Premium 99.000đ/month, Business 299.000đ/month (centers).
   VietQR auto-confirmation and automatic fee reminders are free in every plan. AI assistant is out of scope.
   Details: `docs/design/plans.md` in the backend repository. The scope change is waiting for mentor approval.
 - Core flows: accounts & roles → organization setup → teachers/rooms → students/guardians → classes &

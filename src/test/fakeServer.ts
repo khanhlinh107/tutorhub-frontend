@@ -1,0 +1,33 @@
+import { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
+import { apiClient, setSession } from '../lib/api/client'
+
+type Reply = { status?: number; data?: unknown }
+export type Handler = (request: { body: unknown; token: string | undefined }) => Reply
+
+/**
+ * Replaces only the network layer, so interceptors, refresh and error handling run for real.
+ * Handlers are keyed by "METHOD /path"; an unknown call answers 404.
+ */
+export function fakeServer(handlers: Record<string, Handler>) {
+  const calls: string[] = []
+  setSession(null)
+  apiClient.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
+    const key = `${config.method?.toUpperCase()} ${config.url}`
+    calls.push(key)
+    const authorization = config.headers.get('Authorization')
+    const { status = 200, data = {} } = handlers[key]?.({
+      body: config.data ? JSON.parse(config.data as string) : undefined,
+      token: typeof authorization === 'string' ? authorization.replace('Bearer ', '') : undefined,
+    }) ?? { status: 404, data: { code: 'NOT_FOUND' } }
+    const response = { data, status, statusText: '', headers: {}, config } as AxiosResponse
+    if (status >= 400) throw new AxiosError('HTTP error', undefined, config, null, response)
+    return response
+  }
+  return calls
+}
+
+export const token = (accessToken: string, membershipId: string | null = 'm1') => ({
+  accessToken,
+  expiresIn: 900,
+  membershipId,
+})

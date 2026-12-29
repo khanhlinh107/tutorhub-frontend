@@ -26,10 +26,9 @@ npm install
 npm run dev
 ```
 
-Mở http://localhost:5173. Trang chủ gọi `GET /api/health` của backend và hiển thị trạng thái:
+Mở http://localhost:5173 và bấm **Tạo tài khoản mới**. Khi chạy trên máy, liên kết xác minh email nằm trong console của backend, ở dòng `[DEV EMAIL]`.
 
-- **UP · tutorhub-backend** – backend đang chạy (xem README backend để khởi động ở cổng 8080).
-- **Lỗi: Không kết nối được tới máy chủ** – backend chưa chạy.
+Cần chạy backend ở cổng 8080 trước (xem README backend). Mở http://localhost:5173/status để kiểm tra kết nối.
 
 Trong môi trường dev, Vite proxy mọi request `/api/*` sang `http://localhost:8080`, nên không cần cấu hình CORS.
 
@@ -62,11 +61,12 @@ src
 ├── main.tsx                 # entry
 ├── app/                     # AppProviders, router, queryClient
 ├── layouts/                 # AppLayout (header, main, footer)
-├── pages/                   # HomePage, NotFoundPage (+ test)
-├── features/health/         # useHealth – ví dụ gọi API bằng TanStack Query
-├── lib/api/client.ts        # Axios instance + kiểu ApiError + getErrorMessage
+├── pages/                   # mỗi màn hình một file; pages/auth cho đăng nhập, đăng ký, lời mời
+├── features/                # API theo module: auth (phiên, chặn trang), organization, teachers, rooms, admin, health
+├── components/              # Field, Alert, QueryState (đang tải, lỗi, trống)
+├── lib/api/client.ts        # Axios, tự làm mới phiên, thông báo lỗi tiếng Việt
 ├── styles/index.css         # CSS variables, layout cơ bản
-└── test/setup.ts            # jest-dom matchers
+└── test/                    # jest-dom, renderApp, fakeServer (giả lập tầng mạng)
 ```
 
-Các màn hình nghiệp vụ (đăng nhập, đơn vị, lớp, lịch, điểm danh, học phí, cổng phụ huynh/học sinh, ...) sẽ được thêm theo kế hoạch dưới `src/features/<module>` và `src/pages`.
+Các màn hình nghiệp vụ còn lại (lớp, lịch, điểm danh, học phí, cổng phụ huynh/học sinh, ...) sẽ được thêm theo kế hoạch dưới `src/features/<module>` và `src/pages`.

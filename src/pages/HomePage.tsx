@@ -1,30 +1,70 @@
-import { useHealth } from '../features/health/useHealth'
-import { getErrorMessage } from '../lib/api/client'
+import { Link } from 'react-router-dom'
+import { MODEL_LABELS, PLAN_LABELS, ROLE_LABELS } from '../features/auth/api'
+import { useAuth } from '../features/auth/authContext'
+import { hasCenterFeatures } from '../features/organization/api'
+import { formatDate } from '../lib/form'
+
+const limit = (value: number | null) => (value === null ? 'Không giới hạn' : `Tối đa ${value}`)
 
 export function HomePage() {
-  const { data, isPending, isError, error, refetch, isFetching } = useHealth()
+  const { me } = useAuth()
+  if (!me) return null
+  const { organization } = me
 
   return (
-    <section className="card">
-      <h1>Chào mừng đến TutorHub</h1>
-      <p className="muted">
-        Khung dự án frontend (React + TypeScript + Vite). Các màn hình nghiệp vụ sẽ được bổ sung theo kế hoạch.
-      </p>
-
-      <div className="status-row" role="status" aria-live="polite">
-        <span>Trạng thái backend:</span>
-        {isPending && <span className="badge">Đang kiểm tra…</span>}
-        {isError && <span className="badge badge-error">Lỗi: {getErrorMessage(error)}</span>}
-        {data && (
-          <span className="badge badge-ok">
-            {data.status} · {data.service}
-          </span>
-        )}
-      </div>
-
-      <button type="button" className="btn" onClick={() => refetch()} disabled={isFetching}>
-        Kiểm tra lại
-      </button>
-    </section>
+    <>
+      <h1>Xin chào, {me.fullName}</h1>
+      {organization && (
+        <section className="card">
+          <h2>{organization.name}</h2>
+          <dl className="facts">
+            <div>
+              <dt>Vai trò của bạn</dt>
+              <dd>{ROLE_LABELS[me.role]}</dd>
+            </div>
+            <div>
+              <dt>Mô hình</dt>
+              <dd>{MODEL_LABELS[organization.model]}</dd>
+            </div>
+            {me.role === 'OWNER' && (
+              <>
+                <div>
+                  <dt>Gói cước</dt>
+                  <dd>
+                    {PLAN_LABELS[organization.plan.code]}
+                    {organization.plan.endsAt && ` (đến ${formatDate(organization.plan.endsAt)})`}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Số lớp</dt>
+                  <dd>{limit(organization.plan.maxClasses)}</dd>
+                </div>
+                <div>
+                  <dt>Số học sinh</dt>
+                  <dd>{limit(organization.plan.maxStudents)}</dd>
+                </div>
+              </>
+            )}
+          </dl>
+          {me.role === 'OWNER' && (
+            <div className="actions">
+              <Link to="/organization" className="btn">
+                Thiết lập đơn vị
+              </Link>
+              {hasCenterFeatures(organization) && (
+                <>
+                  <Link to="/teachers" className="btn btn-secondary">
+                    Giáo viên
+                  </Link>
+                  <Link to="/rooms" className="btn btn-secondary">
+                    Phòng học
+                  </Link>
+                </>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+    </>
   )
 }
