@@ -59,10 +59,11 @@ export function refreshSession(): Promise<TokenResponse> {
   return refreshing
 }
 
-const isPublicAuthCall = (url = '') => url.startsWith('/auth/') && url !== '/auth/switch-organization'
+const isPublicCall = (url = '') =>
+  url.startsWith('/public/') || (url.startsWith('/auth/') && url !== '/auth/switch-organization')
 
 apiClient.interceptors.request.use((config) => {
-  if (session && !isPublicAuthCall(config.url)) {
+  if (session && !isPublicCall(config.url)) {
     config.headers.Authorization = `Bearer ${session.accessToken}`
   }
   return config
@@ -70,7 +71,7 @@ apiClient.interceptors.request.use((config) => {
 
 apiClient.interceptors.response.use(undefined, async (error: AxiosError) => {
   const config = error.config as (InternalAxiosRequestConfig & { retried?: boolean }) | undefined
-  if (error.response?.status !== 401 || !config || config.retried || isPublicAuthCall(config.url)) {
+  if (error.response?.status !== 401 || !config || config.retried || isPublicCall(config.url)) {
     throw error
   }
   config.retried = true
@@ -122,6 +123,15 @@ const MESSAGES: Record<string, string> = {
   ENROLLMENT_OVERLAP: 'Ngày vào học phải sau ngày học cuối của lần học trước.',
   INVALID_START_DATE: 'Ngày vào học không hợp lệ. Hãy kiểm tra lại năm.',
   INVALID_END_DATE: 'Ngày học cuối phải từ ngày vào học đến hôm nay.',
+  CLASS_NOT_ACTIVE: 'Hãy mở lớp trước khi nhận đăng ký.',
+  ADMISSIONS_CLOSED: 'Lớp này vừa ngừng nhận đăng ký. Hãy tải lại trang để chọn lớp khác.',
+  REGISTRATION_DECIDED: 'Đơn này đã được xử lý.',
+  STUDENT_MATCH_FOUND: 'Đã có học sinh trùng tên. Hãy chọn hồ sơ cũ hoặc xác nhận tạo mới.',
+  FILE_TOO_LARGE: 'File quá lớn (tối đa 1 MB).',
+  IMPORT_FILE_INVALID: 'Không đọc được file. Hãy lưu file ở dạng .xlsx, không đặt mật khẩu.',
+  IMPORT_COLUMNS_MISSING: 'File thiếu cột. Hãy dùng file mẫu và giữ nguyên dòng tiêu đề.',
+  IMPORT_EMPTY: 'File chưa có học sinh nào. Hãy điền từ dòng 2 của trang đầu tiên.',
+  IMPORT_TOO_MANY_ROWS: 'File có hơn 1.000 học sinh. Hãy chia thành nhiều file.',
   TEACHER_ALREADY_ASSIGNED: 'Giáo viên này đã được phân công vào lớp.',
   TEACHER_LOCKED: 'Giáo viên đang bị khóa. Hãy mở khóa trước.',
   CONFLICT: 'Dữ liệu vừa thay đổi. Hãy tải lại trang và thử lại.',

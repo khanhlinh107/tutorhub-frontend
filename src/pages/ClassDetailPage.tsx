@@ -2,6 +2,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { ErrorAlert, SuccessAlert, WarningAlert } from '../components/Alert'
 import { useAuth } from '../features/auth/authContext'
+import { AdmissionsSection } from '../features/classes/AdmissionsSection'
 import { CLASS_STATUS_LABELS, classApi, classDetails, freePlaces, type StudyClass } from '../features/classes/api'
 import { ClassFields } from '../features/classes/ClassFields'
 import { EnrollForm } from '../features/classes/EnrollForm'
@@ -67,6 +68,7 @@ export function ClassDetailPage() {
       {(isOwner ? hasCenterFeatures(me.organization) : item.teachers.length > 0) && (
         <TeacherSection item={item} editable={isOwner} />
       )}
+      {isOwner && item.status === 'ACTIVE' && <AdmissionsSection item={item} />}
       {isOwner && <SettingsForm item={item} />}
     </>
   )

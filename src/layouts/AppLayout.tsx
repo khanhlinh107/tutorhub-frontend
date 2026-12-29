@@ -19,7 +19,7 @@ export function AppLayout() {
         {/* A new organization or account starts with fresh screens and forms. */}
         <Outlet key={me?.membershipId ?? me?.id} />
       </main>
-      <footer className="app-footer">TutorHub MVP · v0.3.0</footer>
+      <footer className="app-footer">TutorHub MVP · v0.4.0</footer>
     </div>
   )
 }
@@ -34,6 +34,7 @@ function menuFor(me: Me): { to: string; label: string }[] {
   if (me.role === 'TEACHER') return shared
   return [
     ...shared,
+    { to: '/registrations', label: 'Tuyển sinh' },
     { to: '/guardians', label: 'Phụ huynh' },
     ...(hasCenterFeatures(me.organization)
       ? [

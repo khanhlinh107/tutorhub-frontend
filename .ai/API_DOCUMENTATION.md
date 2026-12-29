@@ -11,4 +11,6 @@ The frontend consumes the backend REST API. Source of truth: backend Swagger (`/
 | `features/rooms/api.ts` | GET, POST, PATCH | `/api/rooms` |
 | `features/students/api.ts` | GET, POST, PATCH, DELETE | `/api/students`, `/api/guardians` |
 | `features/classes/api.ts` | GET, POST, PATCH, DELETE | `/api/classes`, `/api/classes/{id}/enrollments`, `/teachers` |
+| `features/registrations/api.ts` | GET, POST, PATCH | `/api/public/{slug}/…`, `/api/registrations` |
+| `features/imports/api.ts` | GET, POST | `/api/students/import/template`, `/api/students/import` |
 | `features/admin/api.ts` | GET, POST | `/api/admin/organizations` |

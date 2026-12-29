@@ -28,6 +28,7 @@ const math: StudyClass = {
   activeStudents: 1,
   status: 'ACTIVE',
   teachers: [],
+  admissions: { open: false, info: null },
 }
 const an: Enrollment = {
   id: 'e1',

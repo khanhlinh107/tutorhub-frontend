@@ -215,8 +215,9 @@ legend {
   font-weight: 600;
 }
 
-input:not([type='radio']),
-select {
+input:not([type='radio'], [type='checkbox']),
+select,
+textarea {
   width: 100%;
   min-height: 40px;
   padding: 8px 10px;
@@ -229,6 +230,7 @@ select {
 
 input:focus-visible,
 select:focus-visible,
+textarea:focus-visible,
 a:focus-visible {
   outline: 3px solid #9db6f5;
   outline-offset: 2px;
@@ -240,6 +242,10 @@ fieldset {
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+textarea {
+  resize: vertical;
 }
 
 .choice {
@@ -379,4 +385,39 @@ fieldset {
 
 .inline-form > .alert {
   flex-basis: 100%;
+}
+
+.list li > .row-detail {
+  flex: 1 0 100%;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--color-bg);
+}
+
+.share-link {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+
+.class-info {
+  margin: 4px 0 0;
+  white-space: pre-line;
+}
+
+.table-scroll {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
 }

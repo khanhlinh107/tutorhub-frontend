@@ -52,6 +52,9 @@ function CreateForm() {
         <button type="submit" className="btn" disabled={create.isPending}>
           {create.isPending ? 'Đang thêm…' : 'Thêm học sinh'}
         </button>
+        <Link to="/students/import" className="btn btn-secondary">
+          Nhập từ Excel
+        </Link>
       </form>
       <ErrorAlert error={create.error} />
       {create.isSuccess && (

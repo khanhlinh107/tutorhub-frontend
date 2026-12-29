@@ -3,6 +3,11 @@ import type { EnrollmentStatus } from '../students/api'
 
 export type ClassStatus = 'DRAFT' | 'ACTIVE' | 'CLOSED'
 
+export interface Admissions {
+  open: boolean
+  info: string | null
+}
+
 export interface StudyClass {
   id: string
   name: string
@@ -11,6 +16,8 @@ export interface StudyClass {
   activeStudents: number
   status: ClassStatus
   teachers: { id: string; fullName: string; since: string }[]
+  /** Whether the class is on the public admissions page, and what families read there. */
+  admissions: Admissions
 }
 
 export interface ClassDetails {
@@ -42,7 +49,7 @@ export const classApi = {
   get: async (id: string) => (await apiClient.get<StudyClass>(`/classes/${id}`)).data,
   create: async (input: { details: ClassDetails; status: ClassStatus }) =>
     (await apiClient.post<StudyClass>('/classes', input)).data,
-  update: ({ id, ...input }: { id: string; details?: ClassDetails; status?: ClassStatus }) =>
+  update: ({ id, ...input }: { id: string; details?: ClassDetails; status?: ClassStatus; admissions?: Admissions }) =>
     apiClient.patch(`/classes/${id}`, input),
   assignTeacher: ({ id, teacherId }: { id: string; teacherId: string }) =>
     apiClient.post(`/classes/${id}/teachers`, { teacherId }),

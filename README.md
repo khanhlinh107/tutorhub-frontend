@@ -62,7 +62,7 @@ src
 ├── app/                     # AppProviders, router, queryClient
 ├── layouts/                 # AppLayout (header, main, footer)
 ├── pages/                   # mỗi màn hình một file; pages/auth cho đăng nhập, đăng ký, lời mời
-├── features/                # API theo module: auth (phiên, chặn trang), organization, teachers, rooms, students, classes, admin, health
+├── features/                # API theo module: auth (phiên, chặn trang), organization, teachers, rooms, students, classes, registrations (tuyển sinh), imports (Excel), admin, health
 ├── components/              # Field, Alert, QueryState (đang tải, lỗi, trống)
 ├── lib/api/client.ts        # Axios, tự làm mới phiên, thông báo lỗi tiếng Việt
 ├── styles/index.css         # CSS variables, layout cơ bản

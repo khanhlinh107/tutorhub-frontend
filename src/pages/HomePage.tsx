@@ -4,6 +4,7 @@ import { QueryState } from '../components/QueryState'
 import { MODEL_LABELS, PLAN_LABELS, ROLE_LABELS } from '../features/auth/api'
 import { useAuth } from '../features/auth/authContext'
 import { hasCenterFeatures, organizationApi } from '../features/organization/api'
+import { registrationApi } from '../features/registrations/api'
 import { studentApi } from '../features/students/api'
 import { StudentRow } from '../features/students/StudentRow'
 import { formatDate } from '../lib/form'
@@ -18,6 +19,12 @@ export function HomePage() {
     queryFn: organizationApi.get,
     enabled: me?.role === 'OWNER',
     staleTime: 0, // the counts change on other pages
+  })
+  const pending = useQuery({
+    queryKey: ['registrations', 'count'],
+    queryFn: () => registrationApi.list({ status: 'PENDING', page: 0, size: 1 }),
+    enabled: me?.role === 'OWNER',
+    staleTime: 0,
   })
   if (!me) return null
   const { organization } = me
@@ -53,6 +60,12 @@ export function HomePage() {
                 <div>
                   <dt>Học sinh</dt>
                   <dd>{usage(details.data?.usage.students, organization.plan.maxStudents)}</dd>
+                </div>
+                <div>
+                  <dt>Đơn chờ duyệt</dt>
+                  <dd>
+                    <Link to="/registrations">{pending.data?.total ?? '…'}</Link>
+                  </dd>
                 </div>
               </>
             )}

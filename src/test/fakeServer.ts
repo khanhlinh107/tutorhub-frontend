@@ -16,7 +16,7 @@ export function fakeServer(handlers: Record<string, Handler>) {
     calls.push(key)
     const authorization = config.headers.get('Authorization')
     const { status = 200, data = {} } = handlers[key]?.({
-      body: config.data ? JSON.parse(config.data as string) : undefined,
+      body: typeof config.data === 'string' ? JSON.parse(config.data) : config.data,
       token: typeof authorization === 'string' ? authorization.replace('Bearer ', '') : undefined,
     }) ?? { status: 404, data: { code: 'NOT_FOUND' } }
     const response = { data, status, statusText: '', headers: {}, config } as AxiosResponse

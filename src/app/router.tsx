@@ -10,10 +10,14 @@ import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage'
 import { VerifyEmailPage } from '../pages/auth/VerifyEmailPage'
 import { ClassDetailPage } from '../pages/ClassDetailPage'
 import { ClassesPage } from '../pages/ClassesPage'
+import { EnrollPage } from '../pages/EnrollPage'
+import { EnrollVerifyPage } from '../pages/EnrollVerifyPage'
 import { GuardiansPage } from '../pages/GuardiansPage'
 import { HomePage } from '../pages/HomePage'
+import { ImportStudentsPage } from '../pages/ImportStudentsPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { OrganizationPage } from '../pages/OrganizationPage'
+import { RegistrationsPage } from '../pages/RegistrationsPage'
 import { RoomsPage } from '../pages/RoomsPage'
 import { StatusPage } from '../pages/StatusPage'
 import { StudentDetailPage } from '../pages/StudentDetailPage'
@@ -37,6 +41,8 @@ export const routes = [
       { path: 'verify-email', element: <VerifyEmailPage /> },
       { path: 'reset-password', element: <ResetPasswordPage /> },
       { path: 'accept-invitation', element: <AcceptInvitationPage /> },
+      { path: 'enroll/:slug', element: <EnrollPage /> },
+      { path: 'enroll/:slug/verify', element: <EnrollVerifyPage /> },
       { path: 'status', element: <StatusPage /> },
       { element: <RequireAuth />, children: [{ index: true, element: <HomePage /> }] },
       {
@@ -55,6 +61,8 @@ export const routes = [
         element: <RequireAuth roles={['OWNER']} />,
         children: [
           { path: 'organization', element: <OrganizationPage /> },
+          { path: 'registrations', element: <RegistrationsPage /> },
+          { path: 'students/import', element: <ImportStudentsPage /> },
           { path: 'guardians', element: <GuardiansPage /> },
           { path: 'teachers', element: <TeachersPage /> },
           { path: 'rooms', element: <RoomsPage /> },

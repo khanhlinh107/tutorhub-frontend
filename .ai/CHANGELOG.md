@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 – 2026-12-29
+- Admissions: public page per organization, email confirmation, approve / waitlist / reject. Students with the same name
+  must be told apart before approval.
+- Excel import: template, automatic check, a table with every wrong row, and import only when the file is correct.
+- The overview shows how many requests are waiting.
+
 ## 0.3.0 – 2026-12-29
 - Classes: size warning, enrollment, withdrawal with history, teacher assignment for centers.
 - Students and guardians: search without accents, linking, account invitations.
