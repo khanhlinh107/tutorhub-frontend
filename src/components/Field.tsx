@@ -20,6 +20,28 @@ export function Field({ label, hint, ...input }: FieldProps) {
   )
 }
 
+const MAX_AMOUNT_DIGITS = 9
+
+/** An amount in VND that shows its thousands while it is typed. */
+export function MoneyField({
+  value,
+  onChange,
+  ...field
+}: Omit<FieldProps, 'value' | 'onChange'> & { value: number | null; onChange: (value: number | null) => void }) {
+  return (
+    <Field
+      inputMode="numeric"
+      autoComplete="off"
+      {...field}
+      value={value === null ? '' : value.toLocaleString('vi-VN')}
+      onChange={(event) => {
+        const digits = event.target.value.replace(/\D/g, '').slice(0, MAX_AMOUNT_DIGITS)
+        onChange(digits === '' ? null : Number(digits))
+      }}
+    />
+  )
+}
+
 interface TextAreaFieldProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string
   hint?: string

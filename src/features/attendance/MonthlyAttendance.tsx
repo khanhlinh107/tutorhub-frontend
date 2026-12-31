@@ -4,22 +4,14 @@ import { Link } from 'react-router-dom'
 import { WarningAlert } from '../../components/Alert'
 import { SelectField } from '../../components/Field'
 import { Loaded } from '../../components/QueryState'
-import { formatDayMonth, formatMonth } from '../../lib/dates'
-import { today } from '../../lib/form'
+import { formatDayMonth, formatMonth, monthsBack } from '../../lib/dates'
+import { thisMonth, today } from '../../lib/form'
 import { attendanceApi, STATUSES, statusOf, type MonthlyAttendance as Month } from './api'
 
-const MONTHS_BACK = 12
-
-/** This month first: 2027-01, 2026-12, … */
-function recentMonths(): string[] {
-  const [year, month] = today().split('-').map(Number)
-  return Array.from({ length: MONTHS_BACK }, (_, back) =>
-    new Date(Date.UTC(year, month - 1 - back)).toISOString().slice(0, 7),
-  )
-}
+const MONTHS_SHOWN = 12
 
 export function MonthlyAttendance({ classId }: { classId: string }) {
-  const [month, setMonth] = useState(() => today().slice(0, 7))
+  const [month, setMonth] = useState(thisMonth)
   const query = useQuery({
     queryKey: ['class', classId, 'attendance', month],
     queryFn: () => attendanceApi.month(classId, month),
@@ -28,7 +20,7 @@ export function MonthlyAttendance({ classId }: { classId: string }) {
     <>
       <div className="field-row month-bar">
         <SelectField label="Tháng" value={month} onChange={(event) => setMonth(event.target.value)}>
-          {recentMonths().map((value) => (
+          {monthsBack(thisMonth(), MONTHS_SHOWN).map((value) => (
             <option key={value} value={value}>
               {formatMonth(value)}
             </option>

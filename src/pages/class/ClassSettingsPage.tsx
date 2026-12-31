@@ -8,6 +8,7 @@ import { TeacherSection } from '../../features/classes/TeacherSection'
 import { useRefreshClass } from '../../features/classes/useRefreshClass'
 import { useStudyClass } from '../../features/classes/useStudyClass'
 import { hasCenterFeatures } from '../../features/organization/api'
+import { FeeSection } from '../../features/tuition/FeeSection'
 import { readForm } from '../../lib/form'
 
 export function ClassSettingsPage() {
@@ -16,6 +17,7 @@ export function ClassSettingsPage() {
   return (
     <>
       <DetailsForm />
+      <FeeSection item={item} />
       {hasCenterFeatures(me?.organization ?? null) && <TeacherSection item={item} />}
       {item.status === 'ACTIVE' && <AdmissionsSection item={item} />}
     </>

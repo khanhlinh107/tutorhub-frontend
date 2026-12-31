@@ -1,14 +1,24 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ErrorAlert } from '../components/Alert'
+import { ErrorAlert, WarningAlert } from '../components/Alert'
 import { SelectField } from '../components/Field'
 import { QueryState } from '../components/QueryState'
 import { useAuth } from '../features/auth/authContext'
-import { CLASS_STATUS_LABELS, classApi, classDetails, type ClassStatus } from '../features/classes/api'
+import {
+  CLASS_STATUS_LABELS,
+  classApi,
+  classDetails,
+  type ClassDetails,
+  type ClassStatus,
+  type StudyClass,
+} from '../features/classes/api'
 import { ClassFields } from '../features/classes/ClassFields'
 import { SizeBadge } from '../features/classes/SizeBadge'
-import { readForm } from '../lib/form'
+import { currentFees, tuitionApi, type FeePolicy, type FeeType } from '../features/tuition/api'
+import { FEE_TYPE_LABELS, feeText } from '../features/tuition/describe'
+import { PriceField } from '../features/tuition/PriceField'
+import { readForm, thisMonth } from '../lib/form'
 
 export function ClassesPage() {
   const { me } = useAuth()
@@ -19,6 +29,11 @@ export function ClassesPage() {
     select: (items) => items.filter((item) => (item.status === 'CLOSED') === closed),
   })
   const isOwner = me?.role === 'OWNER'
+  const fees = useQuery({ ...currentFees, enabled: isOwner }).data
+  const feeOf = (item: StudyClass) => {
+    const fee = fees?.find(({ classId }) => classId === item.id)
+    return fee ? feeText(fee) : 'Chưa có học phí'
+  }
   return (
     <>
       <h1>Lớp học</h1>
@@ -55,7 +70,10 @@ export function ClassesPage() {
                       {item.teachers.length > 0 && ` · ${item.teachers.map((teacher) => teacher.fullName).join(', ')}`}
                     </small>
                   </div>
-                  <SizeBadge item={item} />
+                  <div className="actions">
+                    {fees && <span className="muted">{feeOf(item)}</span>}
+                    <SizeBadge item={item} />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -66,11 +84,29 @@ export function ClassesPage() {
   )
 }
 
+interface NewClass {
+  details: ClassDetails
+  status: ClassStatus
+  fee?: Omit<FeePolicy, 'from' | 'excusedAbsenceRule'>
+}
+
 function CreateForm() {
   const queryClient = useQueryClient()
+  const [unitPrice, setUnitPrice] = useState<number | null>(null)
   const create = useMutation({
-    mutationFn: classApi.create,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['classes'] }),
+    mutationFn: async ({ fee, ...input }: NewClass) => {
+      const { id, name } = await classApi.create(input)
+      // The class exists by now. If only its price fails, that must not look like a failed class.
+      const saved =
+        !fee ||
+        (await tuitionApi.setFee({ classId: id, from: thisMonth(), excusedAbsenceRule: 'DEDUCT', ...fee }).then(
+          () => true,
+          () => false,
+        ))
+      return { id, name, withoutFee: !saved }
+    },
+    onSuccess: () =>
+      Promise.all(['classes', 'fees'].map((key) => queryClient.invalidateQueries({ queryKey: [key] }))),
   })
   return (
     <section className="card">
@@ -79,14 +115,36 @@ function CreateForm() {
         className="inline-form"
         onSubmit={(event) => {
           const form = event.currentTarget
-          const { status, ...details } = readForm(event)
+          const { status, feeType, ...details } = readForm(event)
           create.mutate(
-            { details: classDetails(details), status: status as ClassStatus },
-            { onSuccess: () => form.reset() },
+            {
+              details: classDetails(details),
+              status: status as ClassStatus,
+              fee: unitPrice === null ? undefined : { feeType: feeType as FeeType, unitPrice },
+            },
+            {
+              onSuccess: () => {
+                form.reset()
+                setUnitPrice(null)
+              },
+            },
           )
         }}
       >
         <ClassFields />
+        <SelectField label="Cách tính học phí" name="feeType" defaultValue="MONTHLY">
+          {Object.entries(FEE_TYPE_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </SelectField>
+        <PriceField
+          label="Học phí (đồng)"
+          placeholder="Không bắt buộc"
+          value={unitPrice}
+          onChange={setUnitPrice}
+        />
         <SelectField label="Trạng thái" name="status" defaultValue="ACTIVE">
           <option value="ACTIVE">Mở lớp ngay</option>
           <option value="DRAFT">Lưu bản nháp</option>
@@ -96,6 +154,12 @@ function CreateForm() {
         </button>
       </form>
       <ErrorAlert error={create.error} />
+      {create.data?.withoutFee && (
+        <WarningAlert>
+          Đã thêm lớp {create.data.name} nhưng chưa lưu được học phí.{' '}
+          <Link to={`/classes/${create.data.id}/tuition`}>Đặt lại học phí</Link>
+        </WarningAlert>
+      )}
     </section>
   )
 }

@@ -1,8 +1,9 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { addDays } from '../../lib/dates'
-import { today } from '../../lib/form'
+import { addDays, addMonths, monthNumber } from '../../lib/dates'
+import { thisMonth, today } from '../../lib/form'
 import { fakeServer, token, type Handler } from '../../test/fakeServer'
+import { meAs } from '../../test/me'
 import { renderApp } from '../../test/renderApp'
 import type { Me } from '../auth/api'
 import type { Lesson } from '../schedule/api'
@@ -155,6 +156,33 @@ describe('attendance of a lesson', () => {
     expect(await screen.findByRole('heading', { name: 'Lịch sử sửa' })).toBeInTheDocument()
     expect(sent?.reason).toBe('có đơn xin phép')
     expect(screen.getByText('05/01/2027 17:00 · Thầy Nam · có đơn xin phép')).toBeInTheDocument()
+  })
+
+  it('tells the owner that a correction in an issued month goes to the next invoice', async () => {
+    const month = addMonths(thisMonth(), -1)
+    const lastMonth = saved({ ...fresh, session: { ...session, date: `${month}-10`, originalDate: `${month}-10` } }, [
+      { enrollmentId: 'e1', status: 'PRESENT' },
+      { enrollmentId: 'e2', status: 'PRESENT' },
+      { enrollmentId: 'e3', status: 'PRESENT' },
+    ])
+    let asked: unknown
+    serve({
+      'GET /users/me': () => ({ data: meAs('OWNER') }),
+      'GET /sessions/l1/attendance': () => ({ data: lastMonth }),
+      'GET /invoices': ({ params }) => {
+        asked = params
+        return { data: { items: [], page: 0, size: 1, total: 3, summary: { issued: 3 }, counts: {} } }
+      },
+    })
+    renderApp('/attendance/l1')
+    await screen.findByRole('group', { name: 'Lê Bình' })
+    choose('Lê Bình', 'Vắng có phép')
+    expect(
+      await screen.findByText(
+        `Phiếu học phí tháng ${monthNumber(month)} đã phát hành. Phần chênh lệch được cộng hoặc trừ vào phiếu kỳ sau.`,
+      ),
+    ).toBeInTheDocument()
+    expect(asked).toMatchObject({ month, classId: 'c1' })
   })
 
   it('keeps the marks when somebody else saved first, until the teacher loads the new version', async () => {

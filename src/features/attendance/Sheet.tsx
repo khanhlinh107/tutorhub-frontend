@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useBlocker } from 'react-router-dom'
 import { Field } from '../../components/Field'
+import { monthNumber } from '../../lib/dates'
 import { today } from '../../lib/form'
 import { useIsPhone } from '../../lib/useIsPhone'
 import { STATUSES, statusOf, type AttendanceRecord, type AttendanceSheet, type SheetRow } from './api'
@@ -10,10 +11,13 @@ import { changesSaved, initialMarks, toRecords, withStatus, type Mark, type Mark
 export function Sheet({
   sheet: { session, students },
   pending,
+  issuedMonth,
   onSave,
 }: {
   sheet: AttendanceSheet
   pending: boolean
+  /** The month of this lesson when its tuition was already issued. */
+  issuedMonth?: string
   onSave: (records: AttendanceRecord[], reason?: string) => void
 }) {
   const [marks, setMarks] = useState<Marks>(() => initialMarks(students))
@@ -71,7 +75,11 @@ export function Sheet({
             autoComplete="off"
             value={reason}
             onChange={(event) => setReason(event.target.value)}
-            hint="Buổi học của ngày trước. Lý do được ghi vào lịch sử sửa."
+            hint={
+              issuedMonth
+                ? `Phiếu học phí tháng ${monthNumber(issuedMonth)} đã phát hành. Phần chênh lệch được cộng hoặc trừ vào phiếu kỳ sau.`
+                : 'Buổi học của ngày trước. Lý do được ghi vào lịch sử sửa.'
+            }
           />
         )}
         <span className="muted" role="status">

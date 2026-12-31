@@ -87,13 +87,13 @@ function MenuLink({ item, count }: { item: MenuItem; count?: number }) {
 }
 
 function TabBar({ me }: { me: Me }) {
-  const tabs = menuFor(me)
+  const tabs: MenuItem[] = menuFor(me)
     .flatMap((group) => group.items)
     .filter((item) => item.tab)
   return (
     <nav aria-label="Menu chính" className="tab-bar">
-      {[...tabs, { to: '/more', label: 'Thêm', icon: 'more' } as const].map((item) => (
-        <MenuLink key={item.to} item={item} />
+      {[...tabs, { to: '/more', label: 'Thêm', icon: 'more' } satisfies MenuItem].map((item) => (
+        <MenuLink key={item.to} item={{ ...item, label: item.shortLabel ?? item.label }} />
       ))}
     </nav>
   )

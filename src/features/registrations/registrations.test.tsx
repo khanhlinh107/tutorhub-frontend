@@ -36,7 +36,16 @@ const type = async (label: string, value: string) =>
 describe('public admissions page', () => {
   const page = {
     organizationName: 'Lớp Cô Hoa',
-    classes: [{ id: 'c1', name: 'Toán 9A', subject: 'Toán', info: 'Tối thứ 3', freePlaces: 0 }],
+    classes: [
+      {
+        id: 'c1',
+        name: 'Toán 9A',
+        subject: 'Toán',
+        info: 'Tối thứ 3',
+        freePlaces: 0,
+        fee: { feeType: 'PER_SESSION', unitPrice: 120_000 },
+      },
+    ],
   }
 
   it('sends a request without an account and asks to check the email', async () => {
@@ -50,6 +59,7 @@ describe('public admissions page', () => {
     })
     renderApp('/enroll/lop-1')
     expect(await screen.findByText('Đã đủ chỗ')).toBeInTheDocument()
+    expect(screen.getByText(/120\.000đ/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Đăng ký lớp Toán 9A' }))
     await type('Họ và tên học sinh', ' Nguyễn An ')
     await type('Họ và tên phụ huynh', 'Phạm Lan')

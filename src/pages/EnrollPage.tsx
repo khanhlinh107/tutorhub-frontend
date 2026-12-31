@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom'
 import { ErrorAlert } from '../components/Alert'
 import { admissionsApi } from '../features/registrations/api'
 import { RegistrationForm } from '../features/registrations/RegistrationForm'
+import { feeText } from '../features/tuition/describe'
 import { getErrorCode } from '../lib/api/client'
 
 /** Public admissions page of one organization; families need no account. */
@@ -53,7 +54,7 @@ export function EnrollPage() {
                   <span className={`badge ${item.freePlaces > 0 ? 'badge-ok' : 'badge-warn'}`}>
                     {item.freePlaces > 0 ? `Còn ${item.freePlaces} chỗ` : 'Đã đủ chỗ'}
                   </span>
-                  <small className="muted">{item.subject}</small>
+                  <small className="muted">{[item.subject, item.fee && feeText(item.fee)].filter(Boolean).join(' · ')}</small>
                   {item.info && <p className="class-info">{item.info}</p>}
                 </div>
                 <button

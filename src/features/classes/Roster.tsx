@@ -1,10 +1,14 @@
-import { useMutation, type UseQueryResult } from '@tanstack/react-query'
+import { useMutation, useQuery, type UseQueryResult } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ErrorAlert } from '../../components/Alert'
 import { Field } from '../../components/Field'
 import { QueryState } from '../../components/QueryState'
 import { readForm, today } from '../../lib/form'
+import { formatMoney } from '../../lib/money'
+import { owingInvoices } from '../tuition/api'
+import { discountText } from '../tuition/describe'
+import { DiscountDialog } from '../tuition/DiscountDialog'
 import { classApi, type Enrollment } from './api'
 import { formatPeriod } from './period'
 import { useRefreshClass } from './useRefreshClass'
@@ -19,6 +23,11 @@ export function Roster({
   query: UseQueryResult<Enrollment[]>
   editable: boolean
 }) {
+  const owing = useQuery({ ...owingInvoices(classId), enabled: editable }).data
+  const debtOf = (item: Enrollment) =>
+    owing
+      ?.filter((invoice) => invoice.enrollmentId === item.id)
+      .reduce((sum, invoice) => sum + invoice.remaining, 0) ?? 0
   return (
     <section className="card">
       <h2>Học sinh trong lớp</h2>
@@ -31,7 +40,7 @@ export function Roster({
               {current.length === 0 && <p className="muted">Hiện không có học sinh nào đang học.</p>}
               <ul className="list" aria-label="Đang học">
                 {current.map((item) => (
-                  <CurrentRow key={item.id} classId={classId} item={item} editable={editable} />
+                  <CurrentRow key={item.id} classId={classId} item={item} editable={editable} debt={debtOf(item)} />
                 ))}
               </ul>
               {past.length > 0 && (
@@ -40,7 +49,7 @@ export function Roster({
                   <ul className="list" aria-label="Đã rút">
                     {past.map((item) => (
                       <li key={item.id}>
-                        <StudentName item={item} />
+                        <StudentName item={item} debt={debtOf(item)} />
                       </li>
                     ))}
                   </ul>
@@ -54,21 +63,34 @@ export function Roster({
   )
 }
 
-function StudentName({ item }: { item: Enrollment }) {
+function StudentName({ item, debt }: { item: Enrollment; debt: number }) {
   return (
     <div>
       <Link to={`/students/${item.studentId}`}>
         <strong>{item.studentName}</strong>
       </Link>
+      {debt > 0 && <span className="badge badge-error">Còn nợ {formatMoney(debt)}</span>}
       <small className="muted">
-        {item.studentCode} · {formatPeriod(item)}
+        {[item.studentCode, formatPeriod(item), item.discount && discountText(item.discount)]
+          .filter(Boolean)
+          .join(' · ')}
       </small>
     </div>
   )
 }
 
-function CurrentRow({ classId, item, editable }: { classId: string; item: Enrollment; editable: boolean }) {
-  const [mode, setMode] = useState<'start' | 'withdraw' | null>(null)
+function CurrentRow({
+  classId,
+  item,
+  editable,
+  debt,
+}: {
+  classId: string
+  item: Enrollment
+  editable: boolean
+  debt: number
+}) {
+  const [mode, setMode] = useState<'start' | 'withdraw' | 'discount' | null>(null)
   const refresh = useRefreshClass(classId)
   const close = () => setMode(null)
   const onSuccess = async () => {
@@ -80,7 +102,7 @@ function CurrentRow({ classId, item, editable }: { classId: string; item: Enroll
   const pending = withdraw.isPending || changeStart.isPending
   const started = item.startDate <= today()
 
-  if (mode) {
+  if (mode === 'start' || mode === 'withdraw') {
     const leaving = mode === 'withdraw'
     return (
       <li>
@@ -102,6 +124,7 @@ function CurrentRow({ classId, item, editable }: { classId: string; item: Enroll
                   ? 'Lịch sử học trong lớp vẫn được giữ.'
                   : 'Học sinh chưa bắt đầu học. Lần ghi danh này sẽ được hủy và vẫn lưu trong lịch sử.'}
             </small>
+            {leaving && debt > 0 && <small className="is-owed">Học sinh còn nợ {formatMoney(debt)} của lớp này.</small>}
           </div>
           {(started || !leaving) && (
             <Field
@@ -127,9 +150,17 @@ function CurrentRow({ classId, item, editable }: { classId: string; item: Enroll
   }
   return (
     <li>
-      <StudentName item={item} />
+      <StudentName item={item} debt={debt} />
       {editable && (
         <div className="actions">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => setMode('discount')}
+            aria-label={`Giảm học phí cho ${item.studentName}`}
+          >
+            Giảm học phí
+          </button>
           <button
             type="button"
             className="btn btn-secondary"
@@ -148,6 +179,7 @@ function CurrentRow({ classId, item, editable }: { classId: string; item: Enroll
           </button>
         </div>
       )}
+      {mode === 'discount' && <DiscountDialog classId={classId} item={item} onDone={close} onClose={close} />}
     </li>
   )
 }

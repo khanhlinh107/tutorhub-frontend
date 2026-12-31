@@ -2,6 +2,7 @@ import { queryOptions } from '@tanstack/react-query'
 import { apiClient } from '../../lib/api/client'
 import type { Page } from '../../lib/paging'
 import type { ProfileStatus, Relationship } from '../students/api'
+import type { CurrentFee } from '../tuition/api'
 
 export type RegistrationStatus = 'PENDING' | 'WAITLISTED' | 'APPROVED' | 'REJECTED'
 export type Decision = 'APPROVE' | 'WAITLIST' | 'REJECT'
@@ -12,6 +13,8 @@ export interface OpenClass {
   subject: string
   info: string | null
   freePlaces: number
+  /** This month's price; null when the class has none. */
+  fee: CurrentFee | null
 }
 
 export interface RegistrationForm {

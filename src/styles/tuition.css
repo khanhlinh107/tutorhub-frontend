@@ -1,0 +1,493 @@
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.phone-only,
+.print-only {
+  display: none;
+}
+
+.is-ok {
+  color: var(--color-ok-text);
+}
+
+.is-error,
+.is-owed,
+.overdue {
+  color: var(--color-error-text);
+}
+
+.is-struck {
+  text-decoration: line-through;
+}
+
+.amount {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px 24px;
+  margin: 16px 0 20px;
+  padding: 16px 20px;
+}
+
+.stats dd {
+  margin: 0;
+}
+
+.stats dt + dd {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* A table in a card. On a phone every row becomes a small block. */
+.row-table {
+  margin-bottom: 16px;
+  padding: 0;
+  overflow-x: auto;
+}
+
+.row-table small,
+.note-line {
+  display: block;
+  font-weight: 400;
+}
+
+.row-table th,
+.row-table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+.row-table thead th {
+  background: var(--color-bg);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.row-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.row-table tfoot > tr > * {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 0;
+}
+
+.row-table tbody th {
+  font-weight: 600;
+}
+
+.row-table .number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Inside another card a second frame would only add lines. */
+.card .row-table {
+  margin: 0 -24px -24px;
+  border: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.lines {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lines dt {
+  color: var(--color-muted);
+}
+
+.lines dd {
+  flex: none;
+  max-width: 70%;
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.lines .is-total {
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.125rem;
+}
+
+.lines .is-total > * {
+  color: inherit;
+  font-weight: 700;
+}
+
+.lines-box {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--color-bg);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.batch-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.batch-total > div {
+  flex: 1 1 240px;
+}
+
+.batch-total > small {
+  flex-basis: 100%;
+}
+
+.batch-table label {
+  align-items: center;
+}
+
+.invoice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 16px;
+}
+
+.invoice:not(:has(.pay-card)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+* + .invoice {
+  margin-top: 16px;
+}
+
+.lesson-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-days li {
+  display: grid;
+  justify-items: center;
+  padding: 8px 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.lesson-days .is-charged {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.lesson-days strong {
+  font-size: 1.125rem;
+}
+
+.lesson-days small {
+  font-size: 0.72rem;
+}
+
+.pay-card > .lines {
+  margin: 12px 0;
+}
+
+.pay-card .link-button {
+  color: var(--color-primary);
+}
+
+.pay-card figure {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 16px 0;
+}
+
+.qr {
+  width: 220px;
+  height: 220px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.receipt {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.receipt header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.receipt header small {
+  display: block;
+}
+
+.receipt h1,
+.receipt > .amount,
+.receipt > p {
+  margin: 0;
+  text-align: center;
+}
+
+.receipt h1 {
+  margin-top: 24px;
+}
+
+.receipt > .lines {
+  margin: 20px 0;
+  padding: 20px 0;
+  border: solid var(--color-border);
+  border-width: 1px 0;
+}
+
+.signatures {
+  justify-content: space-around;
+  padding: 24px 0 96px;
+  font-weight: 500;
+}
+
+@media (max-width: 899px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .stats dt + dd {
+    font-size: 1.125rem;
+  }
+
+  .invoice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Paying is what a phone is used for. */
+  .invoice .pay-card {
+    order: -1;
+  }
+
+  .row-table .wide-only {
+    display: none;
+  }
+
+  .phone-only {
+    display: inline;
+  }
+
+  .card .row-table {
+    margin: 0 -16px -16px;
+  }
+
+  .row-table table,
+  .row-table tbody,
+  .row-table tfoot {
+    display: block;
+  }
+
+  .row-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .row-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .row-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .row-table tr > * {
+    padding: 0;
+    border: 0;
+  }
+
+  .row-table tbody th {
+    flex: 1 1 60%;
+  }
+
+  /* Who and what on the left, how much and its state on the right. */
+  .invoice-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 2px 12px;
+  }
+
+  .invoice-table tbody th {
+    grid-area: 1 / 1 / auto / span 2;
+  }
+
+  .invoice-table tr:not(:has(.cell-class)) th {
+    grid-row-end: span 2;
+  }
+
+  .invoice-table .cell-owed {
+    grid-area: 1 / 3;
+    align-self: start;
+    font-weight: 600;
+  }
+
+  .invoice-table .cell-state {
+    grid-area: 2 / 3;
+    text-align: right;
+  }
+
+  .batch-table tbody tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+
+  .batch-table tbody th {
+    grid-area: 1 / 1 / auto / span 3;
+  }
+
+  .batch-table .cell-lessons {
+    grid-area: 2 / 1;
+  }
+
+  .batch-table .cell-count {
+    grid-area: 2 / 2;
+  }
+
+  .batch-table .cell-total {
+    grid-area: 1 / 4;
+    font-weight: 600;
+  }
+
+  .batch-table .cell-state {
+    grid-area: 2 / 3 / auto / span 2;
+    text-align: right;
+  }
+
+  .batch-table .cell-action {
+    grid-area: 3 / 1 / auto / span 4;
+  }
+
+  .batch-table .cell-action:empty {
+    display: none;
+  }
+
+  .preview-table tr > * {
+    flex: 1 1 100%;
+  }
+
+  .preview-table td[data-label] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+  }
+
+  .preview-table td[data-label] > small {
+    flex-basis: 100%;
+    text-align: right;
+  }
+
+  .preview-table td[data-label]::before {
+    color: var(--color-muted);
+    content: attr(data-label);
+  }
+
+  .preview-table tfoot tr {
+    flex-wrap: nowrap;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 0;
+  }
+
+  .row-table tfoot > tr > * {
+    border: 0;
+  }
+}
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  .sidebar,
+  .phone-header,
+  .tab-bar,
+  .skip-link,
+  .page-header .actions,
+  .alert,
+  .no-print {
+    display: none !important;
+  }
+
+  .shell {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .app-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  body,
+  :root {
+    background: #fff;
+  }
+
+  /* Browsers leave backgrounds out, so a charged lesson needs more than its colour. */
+  .lesson-days .is-charged {
+    border-width: 2px;
+    background: none;
+    color: inherit;
+  }
+
+  /* Paper is narrower than a tablet, but both columns fit. */
+  .invoice {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+
+  .invoice .pay-card {
+    order: 0;
+  }
+
+  .invoice .card,
+  .receipt {
+    break-inside: avoid;
+  }
+
+  .print-only {
+    display: flex;
+  }
+}

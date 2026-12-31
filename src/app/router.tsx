@@ -34,7 +34,10 @@ const classTabs: RouteObject[] = [
   { path: 'attendance', ...page(() => import('../pages/class/ClassAttendancePage'), 'ClassAttendancePage') },
   {
     element: <RequireAuth roles={['OWNER']} />,
-    children: [{ path: 'settings', ...page(() => import('../pages/class/ClassSettingsPage'), 'ClassSettingsPage') }],
+    children: [
+      { path: 'tuition', ...page(() => import('../pages/class/ClassTuitionPage'), 'ClassTuitionPage') },
+      { path: 'settings', ...page(() => import('../pages/class/ClassSettingsPage'), 'ClassSettingsPage') },
+    ],
   },
 ]
 
@@ -54,6 +57,11 @@ const ownerPages: RouteObject[] = [
   { path: 'guardians', ...page(() => import('../pages/GuardiansPage'), 'GuardiansPage') },
   { path: 'teachers', ...page(() => import('../pages/TeachersPage'), 'TeachersPage') },
   { path: 'rooms', ...page(() => import('../pages/RoomsPage'), 'RoomsPage') },
+  { path: 'invoices', ...page(() => import('../pages/InvoicesPage'), 'InvoicesPage') },
+  { path: 'invoices/new', ...page(() => import('../pages/InvoiceBatchPage'), 'InvoiceBatchPage') },
+  { path: 'invoices/new/:classId', ...page(() => import('../pages/InvoicePreviewPage'), 'InvoicePreviewPage') },
+  { path: 'invoices/:id', ...page(() => import('../pages/InvoicePage'), 'InvoicePage') },
+  { path: 'receipts/:id', ...page(() => import('../pages/ReceiptPage'), 'ReceiptPage') },
 ]
 
 const pages: RouteObject[] = [

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 – 2026-12-31
+- Tuition: a price per class from a month on, with a discount per student. One page shows what every class will charge for
+  a month, explains each amount lesson by lesson, lets the owner fix a missing price or missing attendance on the spot,
+  and issues all invoices at once. If an amount changed in the meantime, nothing is issued and the new amounts are shown.
+- Invoices: list by month, class and state, search, and debts of all months. The filter is part of the address, so it is
+  still there after opening an invoice. Debts are also shown on the class, the student and the class list.
+- Payments: cash or transfer, in parts, with a VietQR code for the open amount and a receipt that can be printed or saved
+  as PDF. A payment is cancelled with a reason instead of being deleted.
+- Correcting attendance of a month that was already issued says that the difference goes to the next invoice.
+- The public admissions page shows the price of a class.
+- New dependency `uqr` (8 kB compressed, MIT, no dependencies) draws the QR code in the browser, so account numbers stay on our server.
+  Alternative considered: picture services such as img.vietqr.io, which would receive every account number and amount.
+
 ## 0.5.0 – 2026-12-31
 - Timetable: week calendar on a computer and a day list on a phone, weekly schedules, single lessons, moving, cancelling
   and making up a lesson. A conflict names the class, the day and the time, and offers a free room or teacher.

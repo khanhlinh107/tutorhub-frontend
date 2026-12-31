@@ -29,3 +29,5 @@ export function formatDateTime(iso: string): string {
 }
 
 export const today = () => vietnamDay(new Date())
+
+export const thisMonth = () => today().slice(0, 7)

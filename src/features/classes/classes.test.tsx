@@ -2,24 +2,11 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { today } from '../../lib/form'
 import { fakeServer, token, type Handler } from '../../test/fakeServer'
+import { meAs } from '../../test/me'
 import { renderApp } from '../../test/renderApp'
-import type { Me, Role } from '../auth/api'
+import type { Role } from '../auth/api'
 import type { Enrollment, StudyClass } from './api'
 
-const meAs = (role: Role): Me => ({
-  id: 'u1',
-  email: 'hoa@example.com',
-  fullName: 'Cô Hoa',
-  role,
-  membershipId: 'm1',
-  organization: {
-    id: 'o1',
-    name: 'Lớp Cô Hoa',
-    model: 'SMALL_CLASS',
-    plan: { code: 'FREE', endsAt: null, maxClasses: 2, maxStudents: 60, features: [] },
-  },
-  memberships: [{ id: 'm1', organizationId: 'o1', organizationName: 'Lớp Cô Hoa', role }],
-})
 const math: StudyClass = {
   id: 'c1',
   name: 'Toán 9A',
@@ -38,6 +25,7 @@ const an: Enrollment = {
   startDate: '2026-09-01',
   endDate: null,
   status: 'ACTIVE',
+  discount: { type: 'NONE', value: 0 },
 }
 const student = { id: 's2', code: 'HS0002', fullName: 'Trần Bình', dateOfBirth: null, status: 'ACTIVE', classes: [] }
 

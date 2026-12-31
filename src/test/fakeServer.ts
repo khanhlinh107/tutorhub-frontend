@@ -2,7 +2,7 @@ import { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 
 import { apiClient, setSession } from '../lib/api/client'
 
 type Reply = { status?: number; data?: unknown }
-export type Handler = (request: { body: unknown; token: string | undefined }) => Reply
+export type Handler = (request: { body: unknown; params: unknown; token: string | undefined }) => Reply
 
 /**
  * Replaces only the network layer, so interceptors, refresh and error handling run for real.
@@ -17,6 +17,7 @@ export function fakeServer(handlers: Record<string, Handler>) {
     const authorization = config.headers.get('Authorization')
     const { status = 200, data = {} } = handlers[key]?.({
       body: typeof config.data === 'string' ? JSON.parse(config.data) : config.data,
+      params: config.params,
       token: typeof authorization === 'string' ? authorization.replace('Bearer ', '') : undefined,
     }) ?? { status: 404, data: { code: 'NOT_FOUND' } }
     const response = { data, status, statusText: '', headers: {}, config } as AxiosResponse

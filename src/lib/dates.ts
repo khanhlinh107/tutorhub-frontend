@@ -30,8 +30,23 @@ export const formatDayMonth = (day: string) => `${day.slice(8, 10)}/${day.slice(
 /** Thứ Ba, 02/02/2027 */
 export const formatLongDay = (day: string) => `${weekdayOf(day).label}, ${formatDate(day)}`
 
+// Months are yyyy-MM strings.
+
+/** 2027-02 to 02/2027 */
+export const monthNumber = (month: string) => `${month.slice(5, 7)}/${month.slice(0, 4)}`
+
 /** 2027-02 to Tháng 02/2027 */
-export const formatMonth = (month: string) => `Tháng ${month.slice(5, 7)}/${month.slice(0, 4)}`
+export const formatMonth = (month: string) => `Tháng ${monthNumber(month)}`
+
+export const addMonths = (month: string, count: number) =>
+  new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)) - 1 + count)).toISOString().slice(0, 7)
+
+/** The month and those before it, newest first. */
+export const monthsBack = (month: string, count: number) =>
+  Array.from({ length: count }, (_, back) => addMonths(month, -back))
+
+export const isMonth = (value: string | null): value is string =>
+  value !== null && /^\d{4}-(0[1-9]|1[0-2])$/.test(value)
 
 export const isDay = (value: string | null): value is string =>
   value !== null && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))

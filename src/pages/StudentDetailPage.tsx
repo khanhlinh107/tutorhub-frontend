@@ -8,6 +8,7 @@ import { studentApi, studentProfile, type StudentDetail } from '../features/stud
 import { GuardianSection } from '../features/students/GuardianSection'
 import { AccountBadge } from '../features/students/GuardianSummary'
 import { StudentFields } from '../features/students/profileFields'
+import { StudentInvoices } from '../features/tuition/StudentInvoices'
 import { formatDate, readForm } from '../lib/form'
 
 /** The owner manages the profile; teachers, parents and the student get a read-only view. */
@@ -43,6 +44,7 @@ export function StudentDetailPage() {
       {!active && <WarningAlert>Hồ sơ đã lưu trữ. Lịch sử học vẫn được giữ.</WarningAlert>}
       {me?.role === 'OWNER' ? <ProfileForm student={student} /> : <ProfileFacts student={student} />}
       <EnrollmentHistory student={student} linkClasses={isStaff} />
+      {me?.role === 'OWNER' && <StudentInvoices studentId={id} />}
       {student.guardians && <GuardianSection studentId={id} guardians={student.guardians} editable={active} />}
       {student.account && <AccountSection student={student} />}
     </>

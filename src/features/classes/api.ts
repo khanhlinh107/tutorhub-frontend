@@ -26,6 +26,12 @@ export interface ClassDetails {
   capacity: number
 }
 
+/** What one student pays less. `value` is a percentage or an amount per month. */
+export interface Discount {
+  type: 'NONE' | 'PERCENT' | 'AMOUNT'
+  value: number
+}
+
 export interface Enrollment {
   id: string
   studentId: string
@@ -34,6 +40,8 @@ export interface Enrollment {
   startDate: string
   endDate: string | null
   status: EnrollmentStatus
+  /** Only the owner receives it. */
+  discount: Discount | null
 }
 
 export const CLASS_STATUS_LABELS: Record<ClassStatus, string> = {
@@ -63,6 +71,17 @@ export const classApi = {
     apiClient.patch(`/classes/${id}/enrollments/${enrollmentId}`, { status: 'WITHDRAWN', endDate }),
   changeStart: ({ id, enrollmentId, startDate }: { id: string; enrollmentId: string; startDate: string }) =>
     apiClient.patch(`/classes/${id}/enrollments/${enrollmentId}`, { startDate }),
+  setDiscount: ({
+    id,
+    enrollmentId,
+    ...discount
+  }: {
+    id: string
+    enrollmentId: string
+    type: Discount['type']
+    /** Left out for NONE. */
+    value?: number
+  }) => apiClient.patch(`/classes/${id}/enrollments/${enrollmentId}`, { discount }),
 }
 
 export const classDetails = ({ name, subject, capacity }: Record<string, string>): ClassDetails => ({

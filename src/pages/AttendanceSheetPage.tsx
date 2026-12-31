@@ -7,13 +7,15 @@ import { PageHeader } from '../components/PageHeader'
 import { Loaded } from '../components/QueryState'
 import { attendanceApi, statusOf, type AttendanceSheet } from '../features/attendance/api'
 import { Sheet } from '../features/attendance/Sheet'
-import { activeMakeups } from '../features/schedule/api'
+import { useAuth } from '../features/auth/authContext'
+import { activeMakeups, type Lesson } from '../features/schedule/api'
 import { placeOf, timeOf } from '../features/schedule/describe'
 import { MakeupForm } from '../features/schedule/LessonForms'
 import { useRefreshLessons } from '../features/schedule/useRefreshLessons'
+import { tuitionApi } from '../features/tuition/api'
 import { getErrorCode } from '../lib/api/client'
 import { formatDayMonth, formatLongDay } from '../lib/dates'
-import { formatDateTime, today } from '../lib/form'
+import { formatDateTime, thisMonth, today } from '../lib/form'
 
 const OUTDATED = ['ATTENDANCE_CHANGED', 'ATTENDANCE_INCOMPLETE', 'STUDENT_NOT_IN_SESSION', 'SESSION_CANCELLED']
 
@@ -98,6 +100,7 @@ function Heading({ sheet: { session } }: { sheet: AttendanceSheet }) {
 
 function Content({ sheet, pending, onSave }: Parameters<typeof Sheet>[0]) {
   const { session, students, version } = sheet
+  const issuedMonth = useIssuedMonth(session)
   if (session.status === 'CANCELLED') return <WarningAlert>Buổi học này đã hủy nên không điểm danh.</WarningAlert>
   if (session.date > today()) {
     return <WarningAlert>Buổi học ngày {formatDayMonth(session.date)}. Bạn điểm danh được từ ngày đó.</WarningAlert>
@@ -109,7 +112,20 @@ function Content({ sheet, pending, onSave }: Parameters<typeof Sheet>[0]) {
       </p>
     )
   }
-  return <Sheet key={version} sheet={sheet} pending={pending} onSave={onSave} />
+  return <Sheet key={version} sheet={sheet} pending={pending} issuedMonth={issuedMonth} onSave={onSave} />
+}
+
+/** Only the owner sees tuition. A make-up lesson belongs to the month of the lesson it replaces. */
+function useIssuedMonth({ classId, status, originalDate, makeupOf }: Lesson): string | undefined {
+  const { me } = useAuth()
+  const month = (makeupOf?.date ?? originalDate).slice(0, 7)
+  const filter = { month, classId, page: 0, size: 1 }
+  const query = useQuery({
+    queryKey: ['invoices', filter],
+    queryFn: () => tuitionApi.list(filter),
+    enabled: me?.role === 'OWNER' && status === 'HELD' && month < thisMonth(),
+  })
+  return query.data && query.data.summary.issued > 0 ? month : undefined
 }
 
 /** Students absent with permission may make the lesson up; otherwise the lesson is not charged. */

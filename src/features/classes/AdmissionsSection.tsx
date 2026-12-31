@@ -31,7 +31,7 @@ export function AdmissionsSection({ item }: { item: StudyClass }) {
           name="info"
           rows={3}
           maxLength={1000}
-          placeholder="Ví dụ: Tối thứ 3 và thứ 5, 18:00–19:30. Học phí 500.000đ/tháng."
+          placeholder="Ví dụ: Tối thứ 3 và thứ 5, 18:00–19:30. Dành cho học sinh ôn thi vào lớp 10."
           defaultValue={info ?? ''}
         />
         <button type="submit" className="btn" disabled={update.isPending}>

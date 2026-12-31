@@ -3,6 +3,7 @@ import { ErrorAlert } from '../../components/Alert'
 import { Field, SelectField } from '../../components/Field'
 import { readForm, today } from '../../lib/form'
 import { RELATIONSHIP_LABELS, type Relationship } from '../students/api'
+import { feeText } from '../tuition/describe'
 import { admissionsApi, type OpenClass } from './api'
 
 /** The public form. The request reaches the owner only after the emailed link is opened. */
@@ -25,6 +26,7 @@ export function RegistrationForm({ slug, item, onCancel }: { slug: string; item:
   return (
     <section className="card">
       <h2>Đăng ký lớp {item.name}</h2>
+      {item.fee && <p className="muted">Học phí {feeText(item.fee)}</p>}
       {item.freePlaces === 0 && (
         <p className="muted">Lớp đã đủ chỗ. Bạn vẫn có thể đăng ký để được báo khi có chỗ trống.</p>
       )}

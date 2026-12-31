@@ -5,6 +5,8 @@ import { hasCenterFeatures } from '../features/organization/api'
 export interface MenuItem {
   to: string
   label: string
+  /** For the bottom bar of a phone, when the label is too long for it. */
+  shortLabel?: string
   icon: IconName
   /** Shown in the bottom bar of a phone; the other items are on the "Thêm" page. */
   tab?: boolean
@@ -47,6 +49,10 @@ export function menuFor({ role, organization }: Me): MenuGroup[] {
       { to: '/rooms', label: 'Phòng học', icon: 'room' },
     )
   }
+  groups.push({
+    title: 'Học phí',
+    items: [{ to: '/invoices', label: 'Phiếu học phí', shortLabel: 'Học phí', icon: 'receipt', tab: true }],
+  })
   groups.push({ title: 'Quản lý', items: [{ to: '/organization', label: 'Đơn vị và gói', icon: 'settings' }] })
   return groups
 }
