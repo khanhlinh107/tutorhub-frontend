@@ -8,6 +8,7 @@
 - New layout from the approved Figma design: sidebar on a computer, bottom bar on a phone, one colour per subject,
   the font Be Vietnam Pro.
 - A class is split into tabs: students, timetable, attendance, settings.
+- GitHub Actions runs lint, tests, type checking and the build on every push.
 - Every page is downloaded when it is opened. A page that breaks shows an error with a reload button and keeps the menu.
 
 ## 0.4.0 – 2026-12-29

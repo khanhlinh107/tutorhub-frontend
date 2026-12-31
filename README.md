@@ -52,6 +52,8 @@ Sao chép [.env.example](.env.example) thành `.env.local` nếu cần đổi:
 | `npm run lint` | oxlint |
 | `npm test` | Chạy unit test một lần |
 
+GitHub Actions chạy lint, test và build mỗi khi đẩy code. Bản chạy thật nằm chung image với API, xem [hướng dẫn triển khai](https://github.com/khanhlinh107/tutorhub-backend/blob/staging/docs/deploy.md).
+
 > Windows: nếu `npm test` báo *"Vitest failed to find the current suite"* hoặc *"reading 'config'"*, hãy mở terminal ở đường dẫn có ký tự ổ đĩa viết hoa (`C:\...`, không phải `c:\...`) – đây là lỗi nạp module trùng của Vitest khi đường dẫn khác hoa/thường.
 
 ## Cấu trúc thư mục
