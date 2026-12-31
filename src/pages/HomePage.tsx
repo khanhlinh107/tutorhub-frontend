@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import { QueryState } from '../components/QueryState'
 import { MODEL_LABELS, PLAN_LABELS, ROLE_LABELS } from '../features/auth/api'
 import { useAuth } from '../features/auth/authContext'
-import { hasCenterFeatures, organizationApi } from '../features/organization/api'
-import { registrationApi } from '../features/registrations/api'
+import { TodayLessons } from '../features/attendance/TodayLessons'
+import { organizationApi } from '../features/organization/api'
+import { pendingRegistrations } from '../features/registrations/api'
 import { studentApi } from '../features/students/api'
 import { StudentRow } from '../features/students/StudentRow'
 import { formatDate } from '../lib/form'
@@ -20,18 +21,14 @@ export function HomePage() {
     enabled: me?.role === 'OWNER',
     staleTime: 0, // the counts change on other pages
   })
-  const pending = useQuery({
-    queryKey: ['registrations', 'count'],
-    queryFn: () => registrationApi.list({ status: 'PENDING', page: 0, size: 1 }),
-    enabled: me?.role === 'OWNER',
-    staleTime: 0,
-  })
+  const pending = useQuery({ ...pendingRegistrations, enabled: me?.role === 'OWNER' })
   if (!me) return null
   const { organization } = me
 
   return (
     <>
       <h1>Xin chào, {me.fullName}</h1>
+      {(me.role === 'OWNER' || me.role === 'TEACHER') && <TodayLessons />}
       {organization && (
         <section className="card">
           <h2>{organization.name}</h2>
@@ -64,32 +61,12 @@ export function HomePage() {
                 <div>
                   <dt>Đơn chờ duyệt</dt>
                   <dd>
-                    <Link to="/registrations">{pending.data?.total ?? '…'}</Link>
+                    <Link to="/registrations">{pending.data ?? '…'}</Link>
                   </dd>
                 </div>
               </>
             )}
           </dl>
-          {me.role === 'OWNER' && (
-            <div className="actions">
-              <Link to="/classes" className="btn">
-                Lớp học
-              </Link>
-              <Link to="/students" className="btn btn-secondary">
-                Học sinh
-              </Link>
-              {hasCenterFeatures(organization) && (
-                <>
-                  <Link to="/teachers" className="btn btn-secondary">
-                    Giáo viên
-                  </Link>
-                  <Link to="/rooms" className="btn btn-secondary">
-                    Phòng học
-                  </Link>
-                </>
-              )}
-            </div>
-          )}
         </section>
       )}
       {(me.role === 'PARENT' || me.role === 'STUDENT') && <MyStudents isParent={me.role === 'PARENT'} />}

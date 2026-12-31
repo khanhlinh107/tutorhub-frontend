@@ -8,5 +8,7 @@ Full backlog (T01–T58) lives in the project plan Google Sheet ("Task chi tiế
 | IOC 939 | Account, organization, teacher, room and plan activation screens (T08, T12) | Implemented and tested, waiting for mentor review | `docs/evidence/sprint2/` |
 | IOC 940 | Student, guardian, class and enrollment screens; parent and student home | Implemented and tested, waiting for mentor review | `docs/evidence/sprint3/` |
 | IOC 941 | Public admissions page, request handling, Excel import screens | Implemented and tested, waiting for mentor review | `docs/evidence/sprint3-admissions/` |
+| IOC 942 | Timetable: weekly schedules, single lessons, moves, cancellations, make-up lessons, conflicts explained (T21) | Implemented and tested, not submitted | `docs/evidence/sprint4/` |
+| IOC 943 | Attendance sheet for a class, edit history, monthly attendance (T21) | Implemented and tested, not submitted | `docs/evidence/sprint4/` |
 | T02 | Finalize backlog & architecture docs | Todo | |
 | T03 | Foundation ERD & Flyway migration | Todo | |

@@ -1,0 +1,279 @@
+.tone-ok {
+  background: var(--color-ok-bg);
+  color: var(--color-ok-text);
+}
+
+.tone-warn {
+  background: var(--color-warn-bg);
+  color: var(--color-warn-text);
+}
+
+.tone-soft {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.tone-error {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+}
+
+.attendance-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding: 14px 20px;
+}
+
+.attendance-summary dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+}
+
+.attendance-summary dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.attendance-summary dd {
+  margin: 0;
+  background: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.attendance-summary p {
+  margin: 0;
+}
+
+.attendance-rows {
+  margin: 0;
+  padding: 6px 20px;
+  list-style: none;
+  columns: 2 440px;
+  column-gap: 48px;
+}
+
+.attendance-rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-height: 56px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+  break-inside: avoid;
+}
+
+.attendance-rows li > span:first-child {
+  width: 20px;
+}
+
+.attendance-name {
+  flex: 1;
+  min-width: 130px;
+}
+
+.attendance-name strong,
+.attendance-name small {
+  display: block;
+  font-weight: 500;
+}
+
+.attendance-name small {
+  font-weight: 400;
+}
+
+.attendance-name label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.attendance-name input:not([type='radio'], [type='checkbox']) {
+  min-height: 30px;
+  padding: 2px 8px;
+}
+
+.attendance-name input[type='number'] {
+  width: 64px;
+}
+
+.segments {
+  display: flex;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.segments legend {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.segments label {
+  position: relative;
+  padding: 7px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+}
+
+.segments label:not([class]) {
+  color: var(--color-muted);
+}
+
+.segments input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segments label:has(input:focus-visible) {
+  outline: 3px solid #9db6f5;
+  outline-offset: -3px;
+}
+
+.chip {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.save-bar .field {
+  flex: 1 1 280px;
+}
+
+.month-bar {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.month-bar .field {
+  flex: 0 1 240px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.legend .mark {
+  width: 22px;
+  height: 22px;
+  font-size: 0.75rem;
+}
+
+.month-table {
+  padding: 0;
+  overflow-x: auto;
+}
+
+.month-table th,
+.month-table td {
+  padding: 6px 8px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.month-table thead th {
+  background: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.month-table small {
+  display: block;
+  font-weight: 400;
+}
+
+.month-table th:first-child {
+  position: sticky;
+  left: 0;
+  padding-left: 20px;
+  background: var(--color-surface);
+  font-weight: 500;
+  text-align: left;
+}
+
+.month-table thead th:first-child {
+  background: var(--color-bg);
+}
+
+.app-main .month-table tbody th a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.month-table .is-low strong {
+  color: var(--color-error-text);
+}
+
+@media (max-width: 899px) {
+  .attendance-rows {
+    padding: 4px 16px;
+    columns: auto;
+  }
+
+  .segments {
+    flex: 1 0 100%;
+  }
+
+  .segments label {
+    flex: 1;
+    padding: 12px 2px;
+  }
+
+  .save-bar {
+    margin: 0 -16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--color-surface);
+  }
+
+  .save-bar .btn,
+  .save-bar .muted {
+    flex: 1 0 100%;
+    text-align: center;
+  }
+}

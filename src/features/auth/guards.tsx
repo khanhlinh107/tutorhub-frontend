@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Navigate, Outlet, useLocation, useOutletContext } from 'react-router-dom'
 import type { Role } from './api'
 import { useAuth } from './authContext'
 
@@ -26,10 +26,11 @@ function SessionStatus() {
 export function RequireAuth({ roles }: { roles?: Role[] }) {
   const { status, me } = useAuth()
   const location = useLocation()
+  const context = useOutletContext()
   if (status === 'loading' || status === 'offline') return <SessionStatus />
   if (!me) return <Navigate to="/login" replace state={{ from: location.pathname }} />
   if (roles && !roles.includes(me.role)) return <Navigate to="/" replace />
-  return <Outlet />
+  return <Outlet context={context} />
 }
 
 export function GuestOnly() {

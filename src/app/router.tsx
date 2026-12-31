@@ -1,79 +1,96 @@
-import { createBrowserRouter } from 'react-router-dom'
+import type { ComponentType } from 'react'
+import { createBrowserRouter, type RouteObject } from 'react-router-dom'
 import { GuestOnly, RequireAuth } from '../features/auth/guards'
 import { AppLayout } from '../layouts/AppLayout'
-import { AdminOrganizationsPage } from '../pages/AdminOrganizationsPage'
-import { AcceptInvitationPage } from '../pages/auth/AcceptInvitationPage'
-import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage'
 import { LoginPage } from '../pages/auth/LoginPage'
-import { RegisterPage } from '../pages/auth/RegisterPage'
-import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage'
-import { VerifyEmailPage } from '../pages/auth/VerifyEmailPage'
-import { ClassDetailPage } from '../pages/ClassDetailPage'
-import { ClassesPage } from '../pages/ClassesPage'
-import { EnrollPage } from '../pages/EnrollPage'
-import { EnrollVerifyPage } from '../pages/EnrollVerifyPage'
-import { GuardiansPage } from '../pages/GuardiansPage'
 import { HomePage } from '../pages/HomePage'
-import { ImportStudentsPage } from '../pages/ImportStudentsPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
-import { OrganizationPage } from '../pages/OrganizationPage'
-import { RegistrationsPage } from '../pages/RegistrationsPage'
-import { RoomsPage } from '../pages/RoomsPage'
-import { StatusPage } from '../pages/StatusPage'
-import { StudentDetailPage } from '../pages/StudentDetailPage'
-import { StudentsPage } from '../pages/StudentsPage'
-import { TeachersPage } from '../pages/TeachersPage'
+import { PageError } from '../pages/PageError'
 
-export const routes = [
+/** Downloads the code of a page when it is opened for the first time. */
+const page = <Name extends string>(load: () => Promise<Record<Name, ComponentType>>, name: Name) => ({
+  lazy: async () => ({ Component: (await load())[name] }),
+})
+
+const guestPages: RouteObject[] = [
+  { path: 'login', element: <LoginPage /> },
+  { path: 'register', ...page(() => import('../pages/auth/RegisterPage'), 'RegisterPage') },
+  { path: 'forgot-password', ...page(() => import('../pages/auth/ForgotPasswordPage'), 'ForgotPasswordPage') },
+]
+
+// Links from emails must work whether or not someone is logged in on this device.
+const openPages: RouteObject[] = [
+  { path: 'verify-email', ...page(() => import('../pages/auth/VerifyEmailPage'), 'VerifyEmailPage') },
+  { path: 'reset-password', ...page(() => import('../pages/auth/ResetPasswordPage'), 'ResetPasswordPage') },
+  { path: 'accept-invitation', ...page(() => import('../pages/auth/AcceptInvitationPage'), 'AcceptInvitationPage') },
+  { path: 'enroll/:slug', ...page(() => import('../pages/EnrollPage'), 'EnrollPage') },
+  { path: 'enroll/:slug/verify', ...page(() => import('../pages/EnrollVerifyPage'), 'EnrollVerifyPage') },
+  { path: 'status', ...page(() => import('../pages/StatusPage'), 'StatusPage') },
+]
+
+const classTabs: RouteObject[] = [
+  { index: true, ...page(() => import('../pages/class/ClassStudentsPage'), 'ClassStudentsPage') },
+  { path: 'schedule', ...page(() => import('../pages/class/ClassSchedulePage'), 'ClassSchedulePage') },
+  { path: 'attendance', ...page(() => import('../pages/class/ClassAttendancePage'), 'ClassAttendancePage') },
+  {
+    element: <RequireAuth roles={['OWNER']} />,
+    children: [{ path: 'settings', ...page(() => import('../pages/class/ClassSettingsPage'), 'ClassSettingsPage') }],
+  },
+]
+
+const teachingPages: RouteObject[] = [
+  { path: 'classes', ...page(() => import('../pages/ClassesPage'), 'ClassesPage') },
+  { path: 'classes/:id', ...page(() => import('../pages/class/ClassLayout'), 'ClassLayout'), children: classTabs },
+  { path: 'schedule', ...page(() => import('../pages/SchedulePage'), 'SchedulePage') },
+  { path: 'attendance', ...page(() => import('../pages/AttendancePage'), 'AttendancePage') },
+  { path: 'attendance/:id', ...page(() => import('../pages/AttendanceSheetPage'), 'AttendanceSheetPage') },
+  { path: 'students', ...page(() => import('../pages/StudentsPage'), 'StudentsPage') },
+]
+
+const ownerPages: RouteObject[] = [
+  { path: 'organization', ...page(() => import('../pages/OrganizationPage'), 'OrganizationPage') },
+  { path: 'registrations', ...page(() => import('../pages/RegistrationsPage'), 'RegistrationsPage') },
+  { path: 'students/import', ...page(() => import('../pages/ImportStudentsPage'), 'ImportStudentsPage') },
+  { path: 'guardians', ...page(() => import('../pages/GuardiansPage'), 'GuardiansPage') },
+  { path: 'teachers', ...page(() => import('../pages/TeachersPage'), 'TeachersPage') },
+  { path: 'rooms', ...page(() => import('../pages/RoomsPage'), 'RoomsPage') },
+]
+
+const pages: RouteObject[] = [
+  { element: <GuestOnly />, children: guestPages },
+  ...openPages,
+  {
+    element: <RequireAuth />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'more', ...page(() => import('../pages/MorePage'), 'MorePage') },
+    ],
+  },
+  {
+    element: <RequireAuth roles={['OWNER', 'TEACHER', 'PARENT', 'STUDENT']} />,
+    children: [{ path: 'students/:id', ...page(() => import('../pages/StudentDetailPage'), 'StudentDetailPage') }],
+  },
+  { element: <RequireAuth roles={['OWNER', 'TEACHER']} />, children: teachingPages },
+  { element: <RequireAuth roles={['OWNER']} />, children: ownerPages },
+  {
+    element: <RequireAuth roles={['SUPER_ADMIN']} />,
+    children: [
+      {
+        path: 'admin/organizations',
+        ...page(() => import('../pages/AdminOrganizationsPage'), 'AdminOrganizationsPage'),
+      },
+    ],
+  },
+  { path: '*', element: <NotFoundPage /> },
+]
+
+export const routes: RouteObject[] = [
   {
     path: '/',
     element: <AppLayout />,
-    children: [
-      {
-        element: <GuestOnly />,
-        children: [
-          { path: 'login', element: <LoginPage /> },
-          { path: 'register', element: <RegisterPage /> },
-          { path: 'forgot-password', element: <ForgotPasswordPage /> },
-        ],
-      },
-      // Email links must work whether or not someone is logged in on this device.
-      { path: 'verify-email', element: <VerifyEmailPage /> },
-      { path: 'reset-password', element: <ResetPasswordPage /> },
-      { path: 'accept-invitation', element: <AcceptInvitationPage /> },
-      { path: 'enroll/:slug', element: <EnrollPage /> },
-      { path: 'enroll/:slug/verify', element: <EnrollVerifyPage /> },
-      { path: 'status', element: <StatusPage /> },
-      { element: <RequireAuth />, children: [{ index: true, element: <HomePage /> }] },
-      {
-        element: <RequireAuth roles={['OWNER', 'TEACHER', 'PARENT', 'STUDENT']} />,
-        children: [{ path: 'students/:id', element: <StudentDetailPage /> }],
-      },
-      {
-        element: <RequireAuth roles={['OWNER', 'TEACHER']} />,
-        children: [
-          { path: 'classes', element: <ClassesPage /> },
-          { path: 'classes/:id', element: <ClassDetailPage /> },
-          { path: 'students', element: <StudentsPage /> },
-        ],
-      },
-      {
-        element: <RequireAuth roles={['OWNER']} />,
-        children: [
-          { path: 'organization', element: <OrganizationPage /> },
-          { path: 'registrations', element: <RegistrationsPage /> },
-          { path: 'students/import', element: <ImportStudentsPage /> },
-          { path: 'guardians', element: <GuardiansPage /> },
-          { path: 'teachers', element: <TeachersPage /> },
-          { path: 'rooms', element: <RoomsPage /> },
-        ],
-      },
-      {
-        element: <RequireAuth roles={['SUPER_ADMIN']} />,
-        children: [{ path: 'admin/organizations', element: <AdminOrganizationsPage /> }],
-      },
-      { path: '*', element: <NotFoundPage /> },
-    ],
+    hydrateFallbackElement: <p className="app-main muted">Đang tải…</p>,
+    // Inside the layout, so the menu stays when a page breaks.
+    children: [{ errorElement: <PageError />, children: pages }],
   },
 ]
 

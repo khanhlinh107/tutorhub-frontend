@@ -8,6 +8,8 @@ export interface ApiError {
   path: string
   timestamp: string
   errors: { field: string; message: string }[]
+  /** Extra data of some codes, such as the overlapping lessons of SCHEDULE_CONFLICT. */
+  details?: unknown
 }
 
 export interface TokenResponse {
@@ -134,6 +136,27 @@ const MESSAGES: Record<string, string> = {
   IMPORT_TOO_MANY_ROWS: 'File có hơn 1.000 học sinh. Hãy chia thành nhiều file.',
   TEACHER_ALREADY_ASSIGNED: 'Giáo viên này đã được phân công vào lớp.',
   TEACHER_LOCKED: 'Giáo viên đang bị khóa. Hãy mở khóa trước.',
+  TEACHER_NOT_ASSIGNED: 'Giáo viên chưa được phân công vào lớp này. Hãy phân công trong phần Thiết lập của lớp.',
+  ROOM_ARCHIVED: 'Phòng này đã lưu trữ. Hãy chọn phòng khác.',
+  SCHEDULE_CONFLICT: 'Giờ này bị trùng với buổi học khác.',
+  INVALID_SESSION_TIME: 'Giờ kết thúc phải sau giờ bắt đầu.',
+  INVALID_SCHEDULE_PERIOD: 'Lịch lặp kéo dài tối đa một năm và ngày kết thúc phải sau ngày bắt đầu.',
+  SCHEDULE_HAS_NO_SESSION: 'Khoảng ngày này không có buổi học nào. Hãy kiểm tra lại thứ và ngày.',
+  SCHEDULE_ENDED: 'Lịch lặp này kết thúc trước ngày bạn chọn.',
+  INVALID_SESSION_DATE: 'Ngày học phải trong vòng một năm tính từ hôm nay.',
+  INVALID_DATE_RANGE: 'Khoảng ngày không hợp lệ.',
+  SESSION_HELD: 'Buổi học đã điểm danh nên không dời hoặc hủy được.',
+  SESSION_CANCELLED: 'Buổi học này đã hủy.',
+  SESSION_NOT_CANCELLED: 'Buổi học này không bị hủy.',
+  SESSION_NOT_STARTED: 'Chưa tới ngày học nên chưa điểm danh được.',
+  MAKEUP_EXISTS: 'Buổi này đã có buổi học bù.',
+  MAKEUP_NOT_NEEDED: 'Không có em nào cần học bù. Chỉ xếp học bù cho buổi đã hủy hoặc cho em vắng có phép.',
+  MAKEUP_OF_MAKEUP: 'Đây là buổi học bù. Hãy xếp học bù từ buổi gốc.',
+  ATTENDANCE_CHANGED: 'Người khác vừa lưu điểm danh buổi này. Hãy tải lại để xem bản mới nhất.',
+  ATTENDANCE_INCOMPLETE: 'Danh sách lớp vừa thay đổi. Hãy tải lại rồi điểm danh.',
+  STUDENT_NOT_IN_SESSION: 'Danh sách lớp vừa thay đổi. Hãy tải lại rồi điểm danh.',
+  REASON_REQUIRED: 'Hãy ghi lý do khi sửa điểm danh của ngày trước.',
+  ATTENDED_OUTSIDE_PERIOD: 'Học sinh đã có buổi điểm danh nằm ngoài khoảng ngày này. Hãy sửa điểm danh trước.',
   CONFLICT: 'Dữ liệu vừa thay đổi. Hãy tải lại trang và thử lại.',
   TOO_MANY_REQUESTS: 'Bạn đã thử quá nhiều lần. Hãy đợi một lúc rồi thử lại.',
   VALIDATION_ERROR: 'Thông tin chưa hợp lệ. Hãy kiểm tra lại các ô đã nhập.',
@@ -141,6 +164,11 @@ const MESSAGES: Record<string, string> = {
 
 export function getErrorCode(error: unknown): string | undefined {
   return error instanceof AxiosError ? (error.response?.data as Partial<ApiError> | undefined)?.code : undefined
+}
+
+/** The `details` of an error with this code; undefined for every other error. */
+export function getErrorDetails<T>(error: unknown, code: string): T | undefined {
+  return getErrorCode(error) === code ? ((error as AxiosError<ApiError>).response?.data.details as T) : undefined
 }
 
 export function getErrorMessage(error: unknown): string {

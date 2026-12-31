@@ -173,7 +173,7 @@ describe('plan limits and parents', () => {
     })
     const router = renderApp('/')
     fireEvent.click(await screen.findByRole('link', { name: 'Trần Bình' }))
-    expect(await screen.findByText('Toán · 1/9/2026 – 1/10/2026')).toBeInTheDocument()
+    expect(await screen.findByText('Toán · 01/09/2026 – 01/10/2026')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Lưu|Gỡ|Mời/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Toán 9A' })).not.toBeInTheDocument()
 

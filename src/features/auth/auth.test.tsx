@@ -133,7 +133,7 @@ describe('menus by role and model', () => {
     renderApp('/')
     await screen.findByText('Xin chào, Cô Hoa')
     expect(screen.queryByRole('link', { name: 'Phòng học' })).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Đơn vị' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Đơn vị và gói' })).toBeInTheDocument()
   })
 
   it('shows them for a center on Business', async () => {
@@ -147,7 +147,7 @@ describe('menus by role and model', () => {
     as({ ...center, role: 'TEACHER' })
     const router = renderApp('/rooms')
     await waitFor(() => expect(router.state.location.pathname).toBe('/'))
-    expect(screen.queryByRole('link', { name: 'Đơn vị' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Đơn vị và gói' })).not.toBeInTheDocument()
   })
 })
 

@@ -1,0 +1,235 @@
+.week-filters {
+  margin-bottom: 16px;
+}
+
+.week-filters .field {
+  max-width: 260px;
+}
+
+.week {
+  --head: 45px;
+
+  display: grid;
+  grid-template-columns: 56px repeat(7, minmax(120px, 1fr));
+  padding: 0;
+  overflow-x: auto;
+}
+
+.week-hours {
+  position: relative;
+  padding-top: var(--head);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.week-hours span {
+  display: block;
+  height: var(--hour);
+  /* The label sits on the line of its hour. */
+  transform: translateY(-9px);
+}
+
+.week-hours span:first-child {
+  transform: translateY(2px);
+}
+
+.week-day {
+  min-width: calc(var(--lanes) * 76px);
+  border-left: 1px solid var(--color-border);
+}
+
+.week-day h2 {
+  height: var(--head);
+  margin: 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: var(--head);
+  text-align: center;
+}
+
+.week-day h2.is-today,
+.week-day h2.is-today .muted {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.week-day ul {
+  position: relative;
+  height: calc(var(--hour) * var(--hours));
+  margin: 0;
+  padding: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--hour) - 1px),
+    var(--color-border) calc(var(--hour) - 1px) var(--hour)
+  );
+  list-style: none;
+}
+
+.week-day li {
+  position: absolute;
+  padding: 2px;
+}
+
+.lesson {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 5px 7px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: var(--hue-bg);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* One line each; lines that do not fit wrap into a second column, which is cut off as a whole. */
+.week .lesson {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  justify-content: flex-start;
+}
+
+.week .lesson > * {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson:hover {
+  box-shadow: inset 0 0 0 1px var(--hue);
+}
+
+.lesson strong,
+.lesson small,
+.lesson span {
+  display: block;
+}
+
+.lesson strong {
+  font-size: 0.8rem;
+}
+
+.lesson small {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
+.lesson .lesson-note {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.lesson.is-cancelled {
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.lesson.is-cancelled strong {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.lesson.is-cancelled .lesson-note {
+  color: var(--color-error-text);
+}
+
+.week-list li {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.list.week-list li > div:first-child {
+  flex: 0 0 76px;
+}
+
+.week-list li > div:last-child {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+}
+
+.week-list .is-today strong {
+  color: var(--color-primary);
+}
+
+.week-list .lesson {
+  padding: 12px;
+}
+
+.week-list .lesson strong {
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+.weekday-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.weekday-chips label {
+  position: relative;
+}
+
+.weekday-chips input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.weekday-chips span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  border: 1px solid var(--color-field);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.weekday-chips input:checked + span {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.weekday-chips input:focus-visible + span {
+  outline: 3px solid #9db6f5;
+  outline-offset: 2px;
+}
+
+.dialog-pick {
+  margin-bottom: 16px;
+}
+
+.suggestion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dialog .suggestion p {
+  flex: 1 1 260px;
+  margin: 0;
+}
+
+.stacked-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}

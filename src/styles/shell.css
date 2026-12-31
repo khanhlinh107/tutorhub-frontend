@@ -1,0 +1,271 @@
+.shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.public-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.app-main {
+  width: 100%;
+  max-width: 1200px;
+  padding: 28px 32px 48px;
+  outline: none;
+}
+
+.app-main > h1 {
+  margin-top: 0;
+}
+
+/* The next page is still being downloaded; a fast one shows nothing. */
+.app-main[aria-busy='true'] {
+  opacity: 0.5;
+  transition: opacity 0.2s 0.2s;
+}
+
+.public-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.public-shell .app-main {
+  flex: 1;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.public-footer {
+  padding: 12px 20px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100vh;
+  padding: 20px 12px;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.sidebar > .brand,
+.sidebar > .organization {
+  margin: 0 10px;
+}
+
+.organization {
+  min-width: 0;
+}
+
+.organization strong,
+.organization small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.organization select {
+  min-height: 32px;
+  padding: 2px 4px;
+  border-color: var(--color-border);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.menu-group > small {
+  display: block;
+  padding: 14px 10px 4px;
+}
+
+.menu-group a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu-group a:hover {
+  background: var(--color-bg);
+}
+
+.menu-group a.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.menu-group a .icon {
+  color: var(--color-muted);
+}
+
+.menu-group a.active .icon {
+  color: inherit;
+}
+
+.menu-group .badge {
+  margin-left: auto;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: auto 10px 0;
+  padding-top: 12px;
+}
+
+.account > div {
+  min-width: 0;
+}
+
+.account strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 899px) {
+  .shell {
+    display: block;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .app-main {
+    padding: 20px 16px 32px;
+  }
+
+  .phone-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .phone-header a {
+    text-decoration: none;
+  }
+}
+
+.tab-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.tab-bar a {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  height: 64px;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tab-bar a.active {
+  color: var(--color-primary);
+}
+
+/* A page with its own save bar needs the room of the tabs. */
+.shell:has(.save-bar) .tab-bar {
+  display: none;
+}
+
+.shell:has(.save-bar) {
+  padding-bottom: 0;
+}
+
+.app-main:has(> form:last-child > .save-bar) {
+  padding-bottom: 0;
+}
+
+.more-group h2 {
+  margin: 20px 0 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.more-group .list {
+  padding: 4px 16px;
+}
+
+.more-group .list li {
+  padding: 0;
+}
+
+.more-group .card .link-button {
+  margin-top: 16px;
+  color: var(--color-error-text);
+  font-size: inherit;
+}
+
+.app-main .more-group .list a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.more-group .list span {
+  flex: 1;
+}
+
+.more-group .icon {
+  color: var(--color-muted);
+}

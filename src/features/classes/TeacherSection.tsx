@@ -7,7 +7,7 @@ import { teacherApi } from '../teachers/api'
 import { classApi, type StudyClass } from './api'
 import { useRefreshClass } from './useRefreshClass'
 
-export function TeacherSection({ item, editable }: { item: StudyClass; editable: boolean }) {
+export function TeacherSection({ item }: { item: StudyClass }) {
   const onSuccess = useRefreshClass(item.id)
   const unassign = useMutation({ mutationFn: classApi.unassignTeacher, onSuccess })
   return (
@@ -21,22 +21,20 @@ export function TeacherSection({ item, editable }: { item: StudyClass; editable:
               <strong>{teacher.fullName}</strong>
               <small className="muted">Phụ trách từ {formatDate(teacher.since)}</small>
             </div>
-            {editable && (
-              <button
-                type="button"
-                className="btn btn-secondary"
-                disabled={unassign.isPending}
-                onClick={() => unassign.mutate({ id: item.id, teacherId: teacher.id })}
-                aria-label={`Gỡ phân công ${teacher.fullName}`}
-              >
-                Gỡ phân công
-              </button>
-            )}
+            <button
+              type="button"
+              className="btn btn-secondary"
+              disabled={unassign.isPending}
+              onClick={() => unassign.mutate({ id: item.id, teacherId: teacher.id })}
+              aria-label={`Gỡ phân công ${teacher.fullName}`}
+            >
+              Gỡ phân công
+            </button>
           </li>
         ))}
       </ul>
       <ErrorAlert error={unassign.error} />
-      {editable && <AssignForm item={item} />}
+      <AssignForm item={item} />
     </section>
   )
 }

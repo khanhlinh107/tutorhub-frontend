@@ -1,3 +1,4 @@
+import { queryOptions } from '@tanstack/react-query'
 import { apiClient } from '../../lib/api/client'
 import type { Page } from '../../lib/paging'
 import type { ProfileStatus, Relationship } from '../students/api'
@@ -90,3 +91,10 @@ export const registrationApi = {
   decide: async ({ id, ...input }: DecisionInput) =>
     (await apiClient.patch<Registration>(`/registrations/${id}/decision`, input)).data,
 }
+
+/** How many requests wait for a decision. */
+export const pendingRegistrations = queryOptions({
+  queryKey: ['registrations', 'count'],
+  queryFn: async () => (await registrationApi.list({ status: 'PENDING', page: 0, size: 1 })).total,
+  staleTime: 0, // families send requests at any time
+})
