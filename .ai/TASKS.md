@@ -13,5 +13,6 @@ Full backlog (T01–T58) lives in the project plan Google Sheet ("Task chi tiế
 | IOC 945 | Prices, monthly invoices for many classes, debts (T27) | Implemented and tested, not submitted | `docs/evidence/sprint5/` |
 | IOC 946 | Payments in parts, VietQR, receipts (T27) | Implemented and tested, not submitted | `docs/evidence/sprint5/` |
 | IOC 947 | Bank transfers: matching, wrong amounts, repeats, forged and lost notifications, test gateway (T30) | Implemented and tested, not submitted | `docs/evidence/sprint6/` |
+| IOC 948 | Homework, handing in, grading, class materials, pages for students (T39) | Implemented and tested, not submitted | `docs/evidence/sprint6/` (`bt-*.png`) |
 | T02 | Finalize backlog & architecture docs | Todo | |
 | T03 | Foundation ERD & Flyway migration | Todo | |

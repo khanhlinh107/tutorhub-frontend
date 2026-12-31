@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8.0 – 2026-12-31
+- Homework: teachers write an assignment with files, save it as a draft or hand it out, and see who handed in, who was late
+  and who is missing. Photographed pages open on the screen next to the grade. Students see grades only after the teacher
+  publishes them. If a student hands in again while the teacher is grading, the old grade is not saved.
+- Materials of a class: upload, search, rename, remove. Only people of the class can open them.
+- Students have their own pages: today, timetable with attendance, homework, materials. On a phone they take photos of their
+  pages directly; photos get smaller before they are sent. Handing in asks first when it cannot be undone.
+- Files are uploaded one after another as soon as they are chosen, with progress, and a failed one can be sent again.
+- What is on a page stays when loading it again fails. Before, a short loss of the connection replaced the page with an
+  error, together with everything typed on it.
+- PDF and Word files are downloaded instead of shown on the page: the site forbids embedded documents (`object-src 'none'`),
+  and a phone opens them better in its own app.
+
 ## 0.7.0 – 2026-12-31
 - Payments page: bank transfers that could not be matched with an invoice wait here, each with the reason and the next step
   (record a part, choose another invoice, reject with a reason). A rejection can be taken back. The other tabs show all money

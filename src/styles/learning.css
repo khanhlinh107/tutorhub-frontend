@@ -30,7 +30,8 @@
   margin-top: 0;
 }
 
-.halves + .card {
+.halves + .card,
+.alert + .halves {
   margin-top: 16px;
 }
 

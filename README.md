@@ -63,12 +63,12 @@ src
 ├── main.tsx                 # entry
 ├── app/                     # AppProviders, router (mỗi trang tải khi mở), queryClient
 ├── layouts/                 # AppLayout, menu theo vai trò, thanh menu dưới trên điện thoại
-├── pages/                   # mỗi màn hình một file; pages/auth cho đăng nhập, đăng ký, lời mời
-├── features/                # API theo module: auth (phiên, chặn trang), organization, teachers, rooms, students, classes, schedule (lịch học), attendance (điểm danh), tuition (học phí, thu tiền), payments (giao dịch ngân hàng, cổng thanh toán), registrations (tuyển sinh), imports (Excel), admin, health
+├── pages/                   # mỗi màn hình một file; pages/auth cho đăng nhập, đăng ký, lời mời; pages/my cho học sinh
+├── features/                # API theo module: auth (phiên, chặn trang), organization, teachers, rooms, students, classes, schedule (lịch học), attendance (điểm danh), tuition (học phí, thu tiền), payments (giao dịch ngân hàng, cổng thanh toán), files (tải lên, tải xuống), assignments (bài tập, chấm điểm), materials (tài liệu), portal (trang của học sinh), registrations (tuyển sinh), imports (Excel), admin, health
 ├── components/              # Field, Alert, Dialog, Icon, Tabs, Stats, QueryState (đang tải, lỗi, trống)
 ├── lib/api/client.ts        # Axios, tự làm mới phiên, thông báo lỗi tiếng Việt
-├── styles/                  # index.css (biến màu, phần dùng chung), shell, schedule, attendance, tuition (kèm mẫu in), payments
+├── styles/                  # index.css (biến màu, phần dùng chung), shell, schedule, attendance, tuition (kèm mẫu in), payments, learning (bài tập, tài liệu)
 └── test/                    # jest-dom, renderApp, fakeServer (giả lập tầng mạng)
 ```
 
-Các màn hình nghiệp vụ còn lại (bài tập, tài liệu, cổng phụ huynh/học sinh, ...) sẽ được thêm theo kế hoạch dưới `src/features/<module>` và `src/pages`.
+Các màn hình còn lại (cổng phụ huynh, điểm và nhận xét, thông báo, báo cáo) sẽ được thêm theo kế hoạch dưới `src/features/<module>` và `src/pages`.

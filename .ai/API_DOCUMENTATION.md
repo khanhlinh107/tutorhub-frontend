@@ -15,6 +15,10 @@ The frontend consumes the backend REST API. Source of truth: backend Swagger (`/
 | `features/attendance/api.ts` | GET, PUT | `/api/sessions/{id}/attendance`, `/api/classes/{id}/attendance` |
 | `features/tuition/api.ts` | GET, POST, PATCH | `/api/invoices`, `/api/classes/{id}/fee-policy`, `/api/payments/{id}` |
 | `features/payments/api.ts` | GET, POST, PATCH | `/api/payments`, `/api/payments/reconciliation`, `/api/payment-integration` |
+| `features/files/api.ts` | GET, POST | `/api/files`, `/api/files/{id}/download` |
+| `features/assignments/api.ts` | GET, POST, PATCH, DELETE | `/api/assignments`, `/api/classes/{id}/assignments`, `/api/submissions/{id}` |
+| `features/materials/api.ts` | GET, POST, PATCH, DELETE | `/api/materials`, `/api/classes/{id}/materials`, `/api/students/{id}/materials` |
+| `features/portal/api.ts` | GET, POST | `/api/students/{id}/assignments`, `/lessons`, `/attendance`, `/api/assignments/{id}/submissions` |
 | `features/registrations/api.ts` | GET, POST, PATCH | `/api/public/{slug}/…`, `/api/registrations` |
 | `features/imports/api.ts` | GET, POST | `/api/students/import/template`, `/api/students/import` |
 | `features/admin/api.ts` | GET, POST | `/api/admin/organizations` |
