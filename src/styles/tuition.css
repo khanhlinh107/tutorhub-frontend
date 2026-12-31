@@ -223,6 +223,10 @@
   color: var(--color-primary);
 }
 
+.pay-card .btn + .btn {
+  margin-top: 8px;
+}
+
 .pay-card figure {
   display: grid;
   justify-items: center;

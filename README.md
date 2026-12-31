@@ -64,11 +64,11 @@ src
 ├── app/                     # AppProviders, router (mỗi trang tải khi mở), queryClient
 ├── layouts/                 # AppLayout, menu theo vai trò, thanh menu dưới trên điện thoại
 ├── pages/                   # mỗi màn hình một file; pages/auth cho đăng nhập, đăng ký, lời mời
-├── features/                # API theo module: auth (phiên, chặn trang), organization, teachers, rooms, students, classes, schedule (lịch học), attendance (điểm danh), tuition (học phí, thu tiền), registrations (tuyển sinh), imports (Excel), admin, health
+├── features/                # API theo module: auth (phiên, chặn trang), organization, teachers, rooms, students, classes, schedule (lịch học), attendance (điểm danh), tuition (học phí, thu tiền), payments (giao dịch ngân hàng, cổng thanh toán), registrations (tuyển sinh), imports (Excel), admin, health
 ├── components/              # Field, Alert, Dialog, Icon, Tabs, Stats, QueryState (đang tải, lỗi, trống)
 ├── lib/api/client.ts        # Axios, tự làm mới phiên, thông báo lỗi tiếng Việt
-├── styles/                  # index.css (biến màu, phần dùng chung), shell, schedule, attendance, tuition (kèm mẫu in)
+├── styles/                  # index.css (biến màu, phần dùng chung), shell, schedule, attendance, tuition (kèm mẫu in), payments
 └── test/                    # jest-dom, renderApp, fakeServer (giả lập tầng mạng)
 ```
 
-Các màn hình nghiệp vụ còn lại (đối soát chuyển khoản, bài tập, cổng phụ huynh/học sinh, ...) sẽ được thêm theo kế hoạch dưới `src/features/<module>` và `src/pages`.
+Các màn hình nghiệp vụ còn lại (bài tập, tài liệu, cổng phụ huynh/học sinh, ...) sẽ được thêm theo kế hoạch dưới `src/features/<module>` và `src/pages`.

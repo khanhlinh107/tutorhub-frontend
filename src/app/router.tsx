@@ -51,7 +51,14 @@ const teachingPages: RouteObject[] = [
 ]
 
 const ownerPages: RouteObject[] = [
-  { path: 'organization', ...page(() => import('../pages/OrganizationPage'), 'OrganizationPage') },
+  {
+    path: 'organization',
+    ...page(() => import('../pages/organization/OrganizationLayout'), 'OrganizationLayout'),
+    children: [
+      { index: true, ...page(() => import('../pages/organization/OrganizationPage'), 'OrganizationPage') },
+      { path: 'connections', ...page(() => import('../pages/organization/ConnectionsPage'), 'ConnectionsPage') },
+    ],
+  },
   { path: 'registrations', ...page(() => import('../pages/RegistrationsPage'), 'RegistrationsPage') },
   { path: 'students/import', ...page(() => import('../pages/ImportStudentsPage'), 'ImportStudentsPage') },
   { path: 'guardians', ...page(() => import('../pages/GuardiansPage'), 'GuardiansPage') },
@@ -61,6 +68,7 @@ const ownerPages: RouteObject[] = [
   { path: 'invoices/new', ...page(() => import('../pages/InvoiceBatchPage'), 'InvoiceBatchPage') },
   { path: 'invoices/new/:classId', ...page(() => import('../pages/InvoicePreviewPage'), 'InvoicePreviewPage') },
   { path: 'invoices/:id', ...page(() => import('../pages/InvoicePage'), 'InvoicePage') },
+  { path: 'payments', ...page(() => import('../pages/PaymentsPage'), 'PaymentsPage') },
   { path: 'receipts/:id', ...page(() => import('../pages/ReceiptPage'), 'ReceiptPage') },
 ]
 

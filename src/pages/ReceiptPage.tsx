@@ -22,7 +22,7 @@ function Content({ receipt }: { receipt: Receipt }) {
     ['Phiếu học phí', receipt.invoiceCode],
     ['Hình thức', METHOD_LABELS[receipt.method]],
     ['Ngày thu', formatDate(receipt.paidOn)],
-    ['Người ghi', `${receipt.recordedBy}, ${formatDateTime(receipt.recordedAt)}`],
+    ['Người ghi', `${receipt.recordedBy ?? 'Tự động khớp'}, ${formatDateTime(receipt.recordedAt)}`],
     ...(receipt.note ? [['Ghi chú', receipt.note]] : []),
     ['Còn nợ sau khi thu', formatMoney(receipt.remainingAfter)],
   ]

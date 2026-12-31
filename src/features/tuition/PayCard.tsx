@@ -10,10 +10,13 @@ import { StateBadge } from './StateBadge'
 export function PayCard({
   invoice,
   onRecord,
+  onTryTransfer,
   onChangeDueDate,
 }: {
   invoice: InvoiceDetail
   onRecord: () => void
+  /** Only with the test gateway. */
+  onTryTransfer?: () => void
   onChangeDueDate: () => void
 }) {
   const { transfer, remaining } = invoice
@@ -73,6 +76,11 @@ export function PayCard({
           <button type="button" className="btn btn-block no-print" onClick={onRecord}>
             Ghi thu tiền
           </button>
+          {onTryTransfer && transfer && (
+            <button type="button" className="btn btn-secondary btn-block no-print" onClick={onTryTransfer}>
+              Thử chuyển khoản
+            </button>
+          )}
         </>
       )}
     </section>

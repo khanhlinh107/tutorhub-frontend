@@ -1,0 +1,105 @@
+/* The amount on the left, what is known and what can be done on the right. */
+.transfers .list li {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 16px;
+  padding: 16px 0;
+}
+
+.transfers .list li:first-child {
+  padding-top: 0;
+}
+
+.transfers .list li:last-child {
+  padding-bottom: 0;
+}
+
+.transfers .list li > div {
+  overflow-wrap: anywhere;
+}
+
+.transfers .actions {
+  margin-top: 10px;
+}
+
+.transfers .list .badge {
+  margin-left: 0;
+}
+
+.transfer-amount {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+/* A long list scrolls by itself, so the button to match stays in view. */
+.invoice-choices {
+  display: grid;
+  gap: 8px;
+  max-height: min(36vh, 340px);
+  overflow-y: auto;
+}
+
+.invoice-choice {
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.invoice-choice:has(:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.invoice-choice > strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.gateway-lines {
+  max-width: 640px;
+  margin: 12px 0;
+}
+
+.gateway-address {
+  max-width: 640px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 899px) {
+  .transfers .list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Who and how much first, then the details, then the receipt. */
+  .payment-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 2px 12px;
+  }
+
+  .payment-table tbody th {
+    grid-area: 1 / 1 / auto / span 2;
+  }
+
+  .payment-table tbody td {
+    color: var(--color-muted);
+  }
+
+  .payment-table .cell-method {
+    grid-area: 3 / 1 / auto / span 2;
+  }
+
+  .payment-table .cell-amount {
+    grid-area: 1 / 3;
+    align-self: start;
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .payment-table .cell-action {
+    grid-area: 2 / 3 / span 2 / auto;
+    align-self: end;
+  }
+}

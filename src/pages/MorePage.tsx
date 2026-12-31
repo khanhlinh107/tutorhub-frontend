@@ -4,10 +4,13 @@ import { Icon } from '../components/Icon'
 import { useAuth } from '../features/auth/authContext'
 import { SignOutButton } from '../layouts/AccountControls'
 import { menuFor } from '../layouts/menu'
+import { MenuCount } from '../layouts/MenuCount'
+import { useMenuCounts } from '../layouts/useMenuCounts'
 
 /** What does not fit in the bottom bar of a phone, plus the account. */
 export function MorePage() {
   const { me } = useAuth()
+  const counts = useMenuCounts(me)
   if (!me) return null
   return (
     <>
@@ -24,6 +27,7 @@ export function MorePage() {
                   <Link to={item.to}>
                     <Icon name={item.icon} />
                     <span>{item.label}</span>
+                    <MenuCount count={counts[item.to]} />
                     <Icon name="right" />
                   </Link>
                 </li>

@@ -5,6 +5,8 @@ export function useRefreshTuition() {
   const queryClient = useQueryClient()
   return () =>
     Promise.all(
-      [['invoices'], ['fees'], ['class'], ['student']].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+      [['invoices'], ['payments'], ['fees'], ['class'], ['student']].map((queryKey) =>
+        queryClient.invalidateQueries({ queryKey }),
+      ),
     )
 }

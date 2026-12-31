@@ -171,6 +171,8 @@ const MESSAGES: Record<string, string> = {
   PAYMENT_TOO_HIGH: 'Số tiền lớn hơn số còn nợ.',
   INVALID_PAID_ON: 'Ngày thu phải từ đầu tháng của phiếu đến hôm nay.',
   PAYMENT_CANCELLED: 'Khoản thu này đã bị hủy trước đó.',
+  TRANSFER_ALREADY_HANDLED: 'Giao dịch này đã được xử lý, có thể ở tab hoặc thiết bị khác. Danh sách đã được cập nhật.',
+  GATEWAY_NOT_CONNECTED: 'Cổng thanh toán đã ngắt kết nối. Hãy kết nối lại trong phần Đơn vị và gói.',
   CONFLICT: 'Dữ liệu vừa thay đổi. Hãy tải lại trang và thử lại.',
   TOO_MANY_REQUESTS: 'Bạn đã thử quá nhiều lần. Hãy đợi một lúc rồi thử lại.',
   VALIDATION_ERROR: 'Thông tin chưa hợp lệ. Hãy kiểm tra lại các ô đã nhập.',

@@ -266,6 +266,11 @@
   flex: 1;
 }
 
+.more-group .list .badge {
+  flex: none;
+  margin-left: 0;
+}
+
 .more-group .icon {
   color: var(--color-muted);
 }

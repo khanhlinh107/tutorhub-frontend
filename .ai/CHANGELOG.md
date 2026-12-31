@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 – 2026-12-31
+- Payments page: bank transfers that could not be matched with an invoice wait here, each with the reason and the next step
+  (record a part, choose another invoice, reject with a reason). A rejection can be taken back. The other tabs show all money
+  received in a month and what was rejected. The menu shows how many transfers wait.
+- "Đơn vị và gói" has two tabs; "Kết nối" switches the test gateway on and off. There is no real bank connection yet, and the
+  screens say so.
+- Test transfers from an invoice or from the payments page: sent once, sent twice, lost on the way, or with a wrong signature.
+- Invoices and receipts say when a payment was matched automatically.
+
 ## 0.6.0 – 2026-12-31
 - Tuition: a price per class from a month on, with a discount per student. One page shows what every class will charge for
   a month, explains each amount lesson by lesson, lets the owner fix a missing price or missing attendance on the spot,

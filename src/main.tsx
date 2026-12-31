@@ -7,6 +7,7 @@ import './styles/shell.css'
 import './styles/schedule.css'
 import './styles/attendance.css'
 import './styles/tuition.css'
+import './styles/payments.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

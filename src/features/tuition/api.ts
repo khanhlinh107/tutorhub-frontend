@@ -138,7 +138,10 @@ export interface PaymentLine {
   note: string | null
   status: PaymentStatus
   recordedAt: string
+  /** Null when a bank transfer was matched automatically. */
   recordedBy: string | null
+  /** The payment gateway reported the transfer behind it. */
+  fromGateway: boolean
   cancelReason: string | null
 }
 
@@ -174,7 +177,7 @@ export interface InvoiceDetail extends Omit<InvoiceRow, 'enrollmentId'> {
   transfer: Transfer | null
 }
 
-export interface Receipt extends Omit<PaymentLine, 'cancelReason'> {
+export interface Receipt extends Omit<PaymentLine, 'cancelReason' | 'fromGateway'> {
   organizationName: string
   invoiceId: string
   invoiceCode: string

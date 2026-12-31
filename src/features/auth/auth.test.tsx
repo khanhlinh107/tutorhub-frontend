@@ -49,7 +49,7 @@ describe('authentication', () => {
     const router = renderApp('/organization')
     await screen.findByRole('heading', { name: 'Đăng nhập' })
     submitLogin()
-    expect(await screen.findByRole('heading', { name: 'Thiết lập đơn vị' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Đơn vị và gói' })).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/organization')
     expect(sent).toEqual({ email: 'chu@example.com', password: ' mat khau ' })
   })

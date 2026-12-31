@@ -7,6 +7,8 @@ import { Field } from '../components/Field'
 import { PageHeader } from '../components/PageHeader'
 import { Loaded } from '../components/QueryState'
 import { useAuth } from '../features/auth/authContext'
+import { paymentGateway } from '../features/payments/api'
+import { TestTransferDialog } from '../features/payments/TestTransferDialog'
 import { tuitionApi, type InvoiceDetail } from '../features/tuition/api'
 import { CalculationCard } from '../features/tuition/CalculationCard'
 import { CancelForm } from '../features/tuition/CancelForm'
@@ -34,8 +36,9 @@ export function InvoicePage() {
 
 function Content({ invoice }: { invoice: InvoiceDetail }) {
   const { me } = useAuth()
-  const [open, setOpen] = useState<'pay' | 'dueDate' | 'cancel'>()
+  const [open, setOpen] = useState<'pay' | 'try' | 'dueDate' | 'cancel'>()
   const [message, setMessage] = useState<ReactNode>()
+  const gateway = useQuery(paymentGateway).data?.provider
   const close = () => setOpen(undefined)
   const show = (next: typeof open) => {
     setMessage(undefined)
@@ -86,7 +89,14 @@ function Content({ invoice }: { invoice: InvoiceDetail }) {
           <CalculationCard invoice={invoice} />
           {issued && <PaymentsCard invoice={invoice} onDone={setMessage} />}
         </div>
-        {issued && <PayCard invoice={invoice} onRecord={() => show('pay')} onChangeDueDate={() => show('dueDate')} />}
+        {issued && (
+          <PayCard
+            invoice={invoice}
+            onRecord={() => show('pay')}
+            onTryTransfer={gateway === 'SANDBOX' ? () => show('try') : undefined}
+            onChangeDueDate={() => show('dueDate')}
+          />
+        )}
       </div>
       {open === 'pay' && (
         <Dialog title="Ghi thu tiền" onClose={close}>
@@ -102,6 +112,9 @@ function Content({ invoice }: { invoice: InvoiceDetail }) {
             onClose={close}
           />
         </Dialog>
+      )}
+      {open === 'try' && invoice.transfer && (
+        <TestTransferDialog invoice={invoice.transfer} onDone={done} onClose={close} />
       )}
       {open === 'dueDate' && (
         <Dialog title="Đổi hạn đóng" onClose={close}>

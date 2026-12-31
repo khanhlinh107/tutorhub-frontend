@@ -1,14 +1,14 @@
-import { useQuery } from '@tanstack/react-query'
 import { Link, NavLink, Outlet, ScrollRestoration, useNavigation } from 'react-router-dom'
 import { version } from '../../package.json'
 import { Avatar } from '../components/Avatar'
 import { Icon } from '../components/Icon'
 import type { Me } from '../features/auth/api'
 import { useAuth } from '../features/auth/authContext'
-import { pendingRegistrations } from '../features/registrations/api'
 import { useIsPhone } from '../lib/useIsPhone'
 import { OrganizationSwitch, SignOutButton } from './AccountControls'
 import { menuFor, type MenuItem } from './menu'
+import { MenuCount } from './MenuCount'
+import { useMenuCounts } from './useMenuCounts'
 
 export function AppLayout() {
   const { me } = useAuth()
@@ -48,7 +48,7 @@ export function AppLayout() {
 }
 
 function Sidebar({ me }: { me: Me }) {
-  const waiting = useQuery({ ...pendingRegistrations, enabled: me.role === 'OWNER' })
+  const counts = useMenuCounts(me)
   return (
     <aside className="sidebar">
       <Link to="/" className="brand">
@@ -60,7 +60,7 @@ function Sidebar({ me }: { me: Me }) {
           <div key={title ?? ''} className="menu-group">
             {title && <small className="muted">{title}</small>}
             {items.map((item) => (
-              <MenuLink key={item.to} item={item} count={item.to === '/registrations' ? waiting.data : 0} />
+              <MenuLink key={item.to} item={item} count={counts[item.to]} />
             ))}
           </div>
         ))}
@@ -81,7 +81,7 @@ function MenuLink({ item, count }: { item: MenuItem; count?: number }) {
     <NavLink to={item.to} end={item.to === '/'}>
       <Icon name={item.icon} />
       <span>{item.label}</span>
-      {!!count && <span className="badge badge-warn">{count}</span>}
+      <MenuCount count={count} />
     </NavLink>
   )
 }

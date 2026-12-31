@@ -1,30 +1,24 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useId } from 'react'
-import { ErrorAlert, SuccessAlert } from '../components/Alert'
-import { Field } from '../components/Field'
-import { MODEL_LABELS, PLAN_LABELS, type OrganizationModel } from '../features/auth/api'
-import { useAuth } from '../features/auth/authContext'
-import { BANKS, organizationApi, type Organization, type OrganizationUpdate } from '../features/organization/api'
-import { formatDate, readForm } from '../lib/form'
+import { ErrorAlert, SuccessAlert } from '../../components/Alert'
+import { Field } from '../../components/Field'
+import { Loaded } from '../../components/QueryState'
+import { MODEL_LABELS, PLAN_LABELS, type OrganizationModel } from '../../features/auth/api'
+import { useAuth } from '../../features/auth/authContext'
+import { BANKS, organizationApi, type Organization, type OrganizationUpdate } from '../../features/organization/api'
+import { formatDate, readForm } from '../../lib/form'
 
 export function OrganizationPage() {
   const query = useQuery({ queryKey: ['organization'], queryFn: organizationApi.get })
   return (
-    <>
-      <h1>Thiết lập đơn vị</h1>
-      {query.isPending && (
-        <p className="muted" role="status">
-          Đang tải…
-        </p>
-      )}
-      <ErrorAlert error={query.error} />
-      {query.data && (
+    <Loaded query={query}>
+      {(organization) => (
         <>
-          <GeneralForm organization={query.data} />
-          <BankForm organization={query.data} />
+          <GeneralForm organization={organization} />
+          <BankForm organization={organization} />
         </>
       )}
-    </>
+    </Loaded>
   )
 }
 

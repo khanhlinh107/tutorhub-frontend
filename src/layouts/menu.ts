@@ -51,7 +51,10 @@ export function menuFor({ role, organization }: Me): MenuGroup[] {
   }
   groups.push({
     title: 'Học phí',
-    items: [{ to: '/invoices', label: 'Phiếu học phí', shortLabel: 'Học phí', icon: 'receipt', tab: true }],
+    items: [
+      { to: '/invoices', label: 'Phiếu học phí', shortLabel: 'Học phí', icon: 'receipt', tab: true },
+      { to: '/payments', label: 'Thanh toán', icon: 'wallet' },
+    ],
   })
   groups.push({ title: 'Quản lý', items: [{ to: '/organization', label: 'Đơn vị và gói', icon: 'settings' }] })
   return groups

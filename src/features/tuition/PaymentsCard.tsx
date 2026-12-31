@@ -35,8 +35,8 @@ export function PaymentsCard({ invoice, onDone }: { invoice: InvoiceDetail; onDo
                 </strong>
                 {cancelled && <span className="badge">Đã hủy</span>}
                 <small className="muted">
-                  {payment.receiptNo} · thu ngày {formatDate(payment.paidOn)} · {payment.recordedBy} ghi{' '}
-                  {formatDateTime(payment.recordedAt)}
+                  {payment.receiptNo} · thu ngày {formatDate(payment.paidOn)} ·{' '}
+                  {payment.recordedBy ? `${payment.recordedBy} ghi` : 'tự động khớp'} {formatDateTime(payment.recordedAt)}
                 </small>
                 {payment.note && <small className="muted">Ghi chú: {payment.note}</small>}
                 {cancelled && <small className="muted">Lý do hủy: {payment.cancelReason}</small>}
@@ -77,6 +77,7 @@ export function PaymentsCard({ invoice, onDone }: { invoice: InvoiceDetail; onDo
           >
             Chỉ dùng khi ghi nhầm. {formatMoney(cancelling.amount)} được cộng lại vào số còn nợ, biên lai vẫn lưu trong
             lịch sử với chữ Đã hủy.
+            {cancelling.fromGateway && ' Giao dịch ngân hàng của khoản này quay lại mục Cần xử lý trong trang Thanh toán.'}
           </CancelForm>
         </Dialog>
       )}

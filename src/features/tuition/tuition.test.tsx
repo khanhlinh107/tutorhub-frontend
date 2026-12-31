@@ -107,6 +107,7 @@ const payment: PaymentLine = {
   status: 'CONFIRMED',
   recordedAt: `${today()}T03:00:00Z`,
   recordedBy: 'Cô Hoa',
+  fromGateway: false,
   cancelReason: null,
 }
 const partlyPaid: InvoiceDetail = {
