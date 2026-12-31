@@ -8,6 +8,7 @@ import './styles/schedule.css'
 import './styles/attendance.css'
 import './styles/tuition.css'
 import './styles/payments.css'
+import './styles/learning.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

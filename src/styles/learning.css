@@ -1,0 +1,441 @@
+/* Files, homework, materials and the student's pages. */
+
+.btn-small {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.with-side,
+.side-first,
+.halves {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+}
+
+.with-side {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+.side-first {
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+
+.halves {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.with-side > .card + .card,
+.halves > .card + .card {
+  margin-top: 0;
+}
+
+.halves + .card {
+  margin-top: 16px;
+}
+
+.form-card {
+  display: grid;
+  gap: 16px;
+}
+
+.form-card > h2,
+.form-card > p {
+  margin: 0;
+}
+
+/* The grade stays in view next to a long page. */
+.grade-card {
+  position: sticky;
+  top: 16px;
+}
+
+.save-bar > .alert {
+  flex: 1 0 100%;
+}
+
+/* A teacher's or student's own line breaks. */
+.long-text {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.long-text + .files,
+.long-text + .actions,
+.files + .actions {
+  margin-top: 12px;
+}
+
+.list-filter .field {
+  max-width: 320px;
+}
+
+.list-filter + .card {
+  margin-top: 16px;
+}
+
+.files {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.files > li {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.file > .icon {
+  color: var(--color-muted);
+}
+
+.file > div,
+.file > span:not(.download) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.file strong {
+  font-weight: 500;
+}
+
+.file small {
+  display: block;
+}
+
+.download {
+  display: grid;
+  flex: none;
+  justify-items: end;
+}
+
+.download small {
+  max-width: 200px;
+  text-align: right;
+}
+
+.file-picker .actions {
+  justify-content: flex-start;
+}
+
+.file-picker progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 6px;
+  accent-color: var(--color-primary);
+}
+
+/* The transparent file field lies over its label, so it takes clicks, drops and the keyboard. */
+.file-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-button input:not([type='radio'], [type='checkbox']) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-button:has(input:focus-visible) {
+  outline: 3px solid #9db6f5;
+  outline-offset: 2px;
+}
+
+.file-button.is-disabled {
+  opacity: 0.6;
+}
+
+.picture {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.dialog .picture {
+  max-height: 70vh;
+  border-radius: 8px;
+}
+
+.dialog .picture + .actions {
+  margin-top: 16px;
+}
+
+.page-buttons {
+  margin: 12px 0;
+}
+
+.btn.is-chosen {
+  background: var(--color-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.picture-frame {
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg);
+}
+
+.picture-frame.is-zoomed {
+  max-height: 80vh;
+}
+
+/* At least twice as wide as the frame, so it also helps with small pictures. */
+.picture-frame.is-zoomed .picture {
+  width: 200%;
+  max-width: none;
+}
+
+.task summary {
+  color: var(--color-primary);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.task[open] summary {
+  margin-bottom: 12px;
+}
+
+.task {
+  margin-bottom: 16px;
+  padding: 14px 20px;
+}
+
+.score {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+}
+
+.score strong {
+  color: var(--color-text);
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.my-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.my-week li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 200px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.my-week li > div:first-child small {
+  display: block;
+}
+
+.my-week li > div:last-child {
+  display: grid;
+  gap: 8px;
+}
+
+.my-week .is-today {
+  border-color: var(--color-primary);
+}
+
+.my-week .is-today strong:first-child {
+  color: var(--color-primary);
+}
+
+.my-week .lesson {
+  height: auto;
+  padding: 10px;
+  cursor: default;
+}
+
+.my-week .lesson:hover:not(.is-cancelled) {
+  box-shadow: none;
+}
+
+.my-week .lesson strong {
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+.my-week .lesson .badge {
+  display: inline-block;
+  margin-top: 6px;
+}
+
+.tab-bar a {
+  position: relative;
+}
+
+.tab-bar .badge {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 6px);
+  padding: 0 6px;
+  font-size: 0.7rem;
+}
+
+@media (min-width: 900px) {
+  .material-table .cell-action .actions {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 899px) {
+  .list-filter .field {
+    max-width: none;
+  }
+
+  .with-side,
+  .side-first,
+  .halves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grade-card {
+    position: static;
+  }
+
+  .btn-small {
+    padding: 8px 12px;
+  }
+
+  .my-week {
+    display: block;
+    padding: 0 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .my-week li {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding: 12px 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0;
+  }
+
+  .my-week li:first-child {
+    border-top: 0;
+  }
+
+  /* What it is about and its state in the first line, the numbers below, the button across the card. */
+  .assignment-table tbody tr,
+  .homework-table tbody tr,
+  .submission-table tbody tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 6px 14px;
+  }
+
+  .assignment-table tbody th,
+  .homework-table tbody th,
+  .submission-table tbody th {
+    grid-area: 1 / 1 / auto / span 3;
+  }
+
+  .assignment-table .cell-state,
+  .homework-table .cell-state,
+  .submission-table .cell-state {
+    grid-area: 1 / 4;
+    text-align: right;
+  }
+
+  .assignment-table .cell-class,
+  .assignment-table .cell-due,
+  .homework-table .cell-due {
+    grid-column: 1 / -1;
+  }
+
+  .assignment-table tbody tr {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .assignment-table tbody th {
+    grid-area: 1 / 1 / auto / span 2;
+  }
+
+  .assignment-table .cell-state {
+    grid-area: 1 / 3;
+  }
+
+  .assignment-table .cell-count {
+    text-align: left;
+  }
+
+  .assignment-table .cell-count + .cell-count {
+    grid-column: 2 / -1;
+  }
+
+  /* When it came in on the left, a second attempt below it, the grade and the button on the right. */
+  .submission-table .cell-time {
+    white-space: nowrap;
+  }
+
+  .submission-table .cell-attempt {
+    grid-area: 3 / 1;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    text-align: left;
+  }
+
+  .submission-table .cell-score {
+    grid-area: 2 / 3 / span 2;
+  }
+
+  .submission-table .cell-action {
+    grid-area: 2 / 4 / span 2;
+  }
+
+  .assignment-table .cell-action,
+  .homework-table .cell-action {
+    grid-column: 1 / -1;
+  }
+
+  .assignment-table .cell-action .btn,
+  .homework-table .cell-action .btn {
+    display: block;
+    padding: 9px 16px;
+    font-size: 0.875rem;
+  }
+
+  .material-table tbody th {
+    flex: 1 0 100%;
+  }
+
+  .material-table tbody td {
+    color: var(--color-muted);
+  }
+
+  .material-table .cell-action {
+    flex: 1 0 100%;
+  }
+}

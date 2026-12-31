@@ -30,6 +30,24 @@ export const formatDayMonth = (day: string) => `${day.slice(8, 10)}/${day.slice(
 /** Thứ Ba, 02/02/2027 */
 export const formatLongDay = (day: string) => `${weekdayOf(day).label}, ${formatDate(day)}`
 
+// Moments are yyyy-MM-ddTHH:mm strings of the Vietnam calendar, sometimes with seconds. Deadlines are written this way.
+
+/** 09/02/2027 21:00 */
+export const formatMoment = (moment: string) => `${formatDate(moment.slice(0, 10))} ${moment.slice(11, 16)}`
+
+/** 09/02 21:00 */
+export const formatShortMoment = (moment: string) => `${formatDayMonth(moment)} ${moment.slice(11, 16)}`
+
+/** The moment a point in time is in Vietnam. */
+export const momentOf = (time: Date) =>
+  time.toLocaleString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).replace(' ', 'T').slice(0, 16)
+
+/** The moment that many days from now. */
+export const momentIn = (days: number) => momentOf(new Date(Date.now() + days * DAY_MS))
+
+/** The point in time a moment stands for. Vietnam has no summer time. */
+export const timeOfMoment = (moment: string) => new Date(`${moment.slice(0, 16)}+07:00`)
+
 // Months are yyyy-MM strings.
 
 /** 2027-02 to 02/2027 */

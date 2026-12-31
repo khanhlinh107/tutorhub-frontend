@@ -92,6 +92,10 @@
   white-space: nowrap;
 }
 
+.row-table .badge {
+  white-space: nowrap;
+}
+
 /* Inside another card a second frame would only add lines. */
 .card .row-table {
   margin: 0 -24px -24px;

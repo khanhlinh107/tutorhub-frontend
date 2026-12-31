@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ErrorAlert, SuccessAlert, WarningAlert } from '../components/Alert'
 import { PageHeader } from '../components/PageHeader'
 import { Loaded } from '../components/QueryState'
-import { Tabs } from '../components/Tabs'
+import { FilterTab, Tabs } from '../components/Tabs'
 import { bankTransfers, paymentApi, paymentGateway, receivedPayments } from '../features/payments/api'
 import { describeSync, describeTotal } from '../features/payments/describe'
 import { PaymentTable, ReceivedPayments } from '../features/payments/ReceivedPayments'
@@ -78,18 +78,15 @@ export function PaymentsPage() {
       </PageHeader>
       <Tabs label="Loại khoản tiền">
         {tabs.map(({ value, label, count }) => (
-          <Link
+          <FilterTab
             key={label}
             to={value ? `?tab=${value}` : '/payments'}
-            replace
-            preventScrollReset
-            className={value === tab ? 'active' : undefined}
-            aria-current={value === tab ? 'true' : undefined}
+            active={value === tab}
             onClick={() => setMessage(undefined)}
           >
             {label}
             {count !== undefined && ` (${count})`}
-          </Link>
+          </FilterTab>
         ))}
       </Tabs>
       {message && <SuccessAlert>{message}</SuccessAlert>}

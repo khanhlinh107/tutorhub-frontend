@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
-import { useBlocker } from 'react-router-dom'
+import { useState } from 'react'
 import { Field } from '../../components/Field'
 import { monthNumber } from '../../lib/dates'
 import { today } from '../../lib/form'
 import { useIsPhone } from '../../lib/useIsPhone'
+import { useLeaveWarning } from '../../lib/useLeaveWarning'
 import { STATUSES, statusOf, type AttendanceRecord, type AttendanceSheet, type SheetRow } from './api'
 import { changesSaved, initialMarks, toRecords, withStatus, type Mark, type Marks } from './marks'
 
@@ -25,7 +25,7 @@ export function Sheet({
   const [reason, setReason] = useState('')
   const isPhone = useIsPhone()
   const needsReason = session.date < today() && changesSaved(students, marks)
-  useLeaveWarning(touched && !pending)
+  useLeaveWarning(touched && !pending, 'Bạn chưa lưu điểm danh. Rời trang này?')
 
   const change = (enrollmentId: string, mark: Mark) => {
     setTouched(true)
@@ -173,20 +173,4 @@ function Row({
       )}
     </li>
   )
-}
-
-/** Marks of a whole class are easy to lose by tapping a menu item. */
-function useLeaveWarning(active: boolean) {
-  const blocker = useBlocker(active)
-  useEffect(() => {
-    if (blocker.state !== 'blocked') return
-    if (window.confirm('Bạn chưa lưu điểm danh. Rời trang này?')) blocker.proceed()
-    else blocker.reset()
-  }, [blocker])
-  useEffect(() => {
-    if (!active) return
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault()
-    window.addEventListener('beforeunload', warn)
-    return () => window.removeEventListener('beforeunload', warn)
-  }, [active])
 }

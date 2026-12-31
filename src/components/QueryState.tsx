@@ -2,15 +2,12 @@ import type { UseQueryResult } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { ErrorAlert } from './Alert'
 
-/** Loading and error states of one request. */
+/**
+ * Loading and error states of one request. What was loaded before stays when loading it again fails: on a bad
+ * connection an error in its place would take a half-filled form with it.
+ */
 export function Loaded<T>({ query, children }: { query: UseQueryResult<T>; children: (data: T) => ReactNode }) {
-  if (query.isPending) {
-    return (
-      <p className="muted" role="status">
-        Đang tải…
-      </p>
-    )
-  }
+  if (query.data !== undefined) return children(query.data)
   if (query.isError) {
     return (
       <>
@@ -21,7 +18,11 @@ export function Loaded<T>({ query, children }: { query: UseQueryResult<T>; child
       </>
     )
   }
-  return children(query.data)
+  return (
+    <p className="muted" role="status">
+      Đang tải…
+    </p>
+  )
 }
 
 /** Loading, error and empty states shared by every list. */

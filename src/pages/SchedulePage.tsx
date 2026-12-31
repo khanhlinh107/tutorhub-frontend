@@ -10,6 +10,7 @@ import { isLost, scheduleApi, type Lesson } from '../features/schedule/api'
 import { ForClass } from '../features/schedule/ForClass'
 import { LessonDialog } from '../features/schedule/LessonDialog'
 import { AddLessonForm } from '../features/schedule/LessonForms'
+import { WeekButtons } from '../features/schedule/WeekButtons'
 import { WeekCalendar } from '../features/schedule/WeekCalendar'
 import { WeekList } from '../features/schedule/WeekList'
 import { NewWeeklyForm } from '../features/schedule/WeeklyForms'
@@ -98,17 +99,7 @@ export function SchedulePage() {
       </PageHeader>
 
       <div className="field-row week-filters">
-        <div className="actions">
-          <button type="button" className="btn btn-secondary" onClick={() => setParam('week', addDays(monday, -7))}>
-            Tuần trước
-          </button>
-          <button type="button" className="btn btn-secondary" onClick={() => setParam('week', '')}>
-            Tuần này
-          </button>
-          <button type="button" className="btn btn-secondary" onClick={() => setParam('week', addDays(monday, 7))}>
-            Tuần sau
-          </button>
-        </div>
+        <WeekButtons monday={monday} onChange={(day) => setParam('week', day)} />
         {FILTERS.map(({ key, label, all, pick }) => {
           const found = choices(lessons, pick)
           const value = params.get(key) ?? ''

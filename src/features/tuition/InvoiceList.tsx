@@ -1,14 +1,15 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Field, SelectField } from '../../components/Field'
 import { Pager } from '../../components/Pager'
 import { Loaded } from '../../components/QueryState'
 import { Stats, type Stat } from '../../components/Stats'
-import { Tabs } from '../../components/Tabs'
+import { FilterTab, Tabs } from '../../components/Tabs'
 import { formatMonth, isMonth, monthNumber, monthsBack } from '../../lib/dates'
 import { formatMoney } from '../../lib/money'
 import { useDebounced } from '../../lib/useDebounced'
-import { classApi } from '../classes/api'
+import { useFilters } from '../../lib/useFilters'
+import { ClassFilter } from '../classes/ClassSelect'
 import { lastMonth, tuitionApi, type InvoiceList as Invoices, type InvoiceState } from './api'
 import { INVOICE_STATES } from './describe'
 import { InvoiceTable } from './InvoiceTable'
@@ -19,12 +20,11 @@ const OWING = 'owing'
 
 /** Invoices of a month or everything still owed, of one class or of all. The filter is in the address, so "back" keeps it. */
 export function InvoiceList({ classId }: { classId?: string }) {
-  const [params, setParams] = useSearchParams()
+  const { params, page, withParams, set } = useFilters()
   const chosen = params.get('month')
   const month = chosen === OWING ? undefined : isMonth(chosen) ? chosen : lastMonth()
   const asked = params.get('state')
   const state = asked !== null && asked in INVOICE_STATES ? (asked as InvoiceState) : null
-  const page = Number(params.get('page')) || 0
   const filter = {
     month,
     classId: classId ?? params.get('class') ?? undefined,
@@ -37,17 +37,6 @@ export function InvoiceList({ classId }: { classId?: string }) {
     queryFn: () => tuitionApi.list(filter),
     placeholderData: keepPreviousData,
   })
-
-  const withParams = (changes: Record<string, string>) => {
-    const next = new URLSearchParams(params)
-    for (const [key, value] of Object.entries({ page: '', ...changes })) {
-      if (value) next.set(key, value)
-      else next.delete(key)
-    }
-    return next
-  }
-  const set = (changes: Record<string, string>) =>
-    setParams(withParams(changes), { replace: true, preventScrollReset: true })
 
   return (
     <>
@@ -80,17 +69,10 @@ export function InvoiceList({ classId }: { classId?: string }) {
             <Summary data={data} month={month} toOwing={`?${withParams({ month: OWING, state: '' })}`} />
             <Tabs label="Trạng thái phiếu">
               {[null, ...shownStates(data, month)].map((value) => (
-                <Link
-                  key={value ?? ''}
-                  to={`?${withParams({ state: value ?? '' })}`}
-                  replace
-                  preventScrollReset
-                  className={value === state ? 'active' : undefined}
-                  aria-current={value === state ? 'true' : undefined}
-                >
+                <FilterTab key={value ?? ''} to={`?${withParams({ state: value ?? '' })}`} active={value === state}>
                   {value ? INVOICE_STATES[value].label : 'Tất cả'} (
                   {value ? data.counts[value] : Object.values(data.counts).reduce((sum, count) => sum + count, 0)})
-                </Link>
+                </FilterTab>
               ))}
             </Tabs>
             {data.items.length === 0 ? (
@@ -120,20 +102,6 @@ function shownStates({ counts }: Invoices, month: string | undefined): InvoiceSt
 function emptyText(data: Invoices, month: string | undefined, q: string | undefined): string {
   if (q || data.summary.issued > 0) return 'Không có phiếu nào phù hợp.'
   return month ? `Tháng ${monthNumber(month)} chưa có phiếu nào.` : 'Không còn phiếu nào chưa đóng đủ.'
-}
-
-function ClassFilter({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  const classes = useQuery({ queryKey: ['classes'], queryFn: classApi.list })
-  return (
-    <SelectField label="Lớp" value={value} onChange={(event) => onChange(event.target.value)}>
-      <option value="">Tất cả lớp</option>
-      {classes.data?.map((item) => (
-        <option key={item.id} value={item.id}>
-          {item.name}
-        </option>
-      ))}
-    </SelectField>
-  )
 }
 
 function Summary({

@@ -7,6 +7,7 @@ export type IconName =
   | 'check'
   | 'homework'
   | 'folder'
+  | 'file'
   | 'grades'
   | 'students'
   | 'guardians'

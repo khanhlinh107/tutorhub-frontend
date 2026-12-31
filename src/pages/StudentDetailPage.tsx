@@ -26,7 +26,7 @@ export function StudentDetailPage() {
     )
   }
   const back = <Link to={isStaff ? '/students' : '/'}>{isStaff ? '← Danh sách học sinh' : '← Tổng quan'}</Link>
-  if (query.isError) {
+  if (query.isLoadingError) {
     return (
       <section className="card">
         <h1>Không mở được hồ sơ</h1>

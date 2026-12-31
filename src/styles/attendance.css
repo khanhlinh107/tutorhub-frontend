@@ -171,6 +171,11 @@
   flex: 1 1 280px;
 }
 
+/* An empty note keeps its place for screen readers, but takes no room. */
+.save-bar .muted:empty {
+  position: absolute;
+}
+
 .month-bar {
   align-items: flex-end;
   justify-content: space-between;
@@ -272,9 +277,15 @@
     background: var(--color-surface);
   }
 
-  .save-bar .btn,
   .save-bar .muted {
     flex: 1 0 100%;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  /* Two short buttons share a line, a single one fills it. */
+  .save-bar .btn {
+    flex: 1 1 auto;
     text-align: center;
   }
 }

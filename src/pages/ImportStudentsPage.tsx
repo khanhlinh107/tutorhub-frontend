@@ -5,6 +5,7 @@ import { ErrorAlert, SuccessAlert, WarningAlert } from '../components/Alert'
 import { Field } from '../components/Field'
 import { useAuth } from '../features/auth/authContext'
 import { describeRowError, importApi, MAX_FILE_BYTES, type RowError } from '../features/imports/api'
+import { saveFile } from '../lib/saveFile'
 
 export function ImportStudentsPage() {
   const { me } = useAuth()
@@ -27,7 +28,10 @@ export function ImportStudentsPage() {
 function ImportSteps() {
   const queryClient = useQueryClient()
   const [file, setFile] = useState<File>()
-  const template = useMutation({ mutationFn: importApi.template, onSuccess: saveTemplate })
+  const template = useMutation({
+    mutationFn: importApi.template,
+    onSuccess: (data) => saveFile(data, 'mau-nhap-hoc-sinh.xlsx'),
+  })
   const check = useMutation({ mutationFn: importApi.students })
   const run = useMutation({
     mutationFn: importApi.students,
@@ -139,12 +143,4 @@ function ErrorTable({ fileName, errors }: { fileName: string; errors: RowError[]
       </div>
     </>
   )
-}
-
-function saveTemplate(data: Blob) {
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(data)
-  link.download = 'mau-nhap-hoc-sinh.xlsx'
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
 }

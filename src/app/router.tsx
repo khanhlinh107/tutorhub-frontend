@@ -32,6 +32,8 @@ const classTabs: RouteObject[] = [
   { index: true, ...page(() => import('../pages/class/ClassStudentsPage'), 'ClassStudentsPage') },
   { path: 'schedule', ...page(() => import('../pages/class/ClassSchedulePage'), 'ClassSchedulePage') },
   { path: 'attendance', ...page(() => import('../pages/class/ClassAttendancePage'), 'ClassAttendancePage') },
+  { path: 'assignments', ...page(() => import('../pages/class/ClassAssignmentsPage'), 'ClassAssignmentsPage') },
+  { path: 'materials', ...page(() => import('../pages/class/ClassMaterialsPage'), 'ClassMaterialsPage') },
   {
     element: <RequireAuth roles={['OWNER']} />,
     children: [
@@ -47,7 +49,26 @@ const teachingPages: RouteObject[] = [
   { path: 'schedule', ...page(() => import('../pages/SchedulePage'), 'SchedulePage') },
   { path: 'attendance', ...page(() => import('../pages/AttendancePage'), 'AttendancePage') },
   { path: 'attendance/:id', ...page(() => import('../pages/AttendanceSheetPage'), 'AttendanceSheetPage') },
+  { path: 'assignments', ...page(() => import('../pages/AssignmentsPage'), 'AssignmentsPage') },
+  { path: 'assignments/new', ...page(() => import('../pages/NewAssignmentPage'), 'NewAssignmentPage') },
+  { path: 'assignments/:id', ...page(() => import('../pages/AssignmentPage'), 'AssignmentPage') },
+  { path: 'assignments/:id/edit', ...page(() => import('../pages/EditAssignmentPage'), 'EditAssignmentPage') },
+  { path: 'submissions/:id', ...page(() => import('../pages/SubmissionPage'), 'SubmissionPage') },
+  { path: 'materials', ...page(() => import('../pages/MaterialsPage'), 'MaterialsPage') },
   { path: 'students', ...page(() => import('../pages/StudentsPage'), 'StudentsPage') },
+]
+
+const studentPages: RouteObject[] = [
+  {
+    path: 'my',
+    ...page(() => import('../pages/my/MyLayout'), 'MyLayout'),
+    children: [
+      { path: 'schedule', ...page(() => import('../pages/my/MySchedulePage'), 'MySchedulePage') },
+      { path: 'homework', ...page(() => import('../pages/my/MyHomeworkPage'), 'MyHomeworkPage') },
+      { path: 'homework/:id', ...page(() => import('../pages/my/MyAssignmentPage'), 'MyAssignmentPage') },
+      { path: 'materials', ...page(() => import('../pages/my/MyMaterialsPage'), 'MyMaterialsPage') },
+    ],
+  },
 ]
 
 const ownerPages: RouteObject[] = [
@@ -86,6 +107,7 @@ const pages: RouteObject[] = [
     element: <RequireAuth roles={['OWNER', 'TEACHER', 'PARENT', 'STUDENT']} />,
     children: [{ path: 'students/:id', ...page(() => import('../pages/StudentDetailPage'), 'StudentDetailPage') }],
   },
+  { element: <RequireAuth roles={['STUDENT']} />, children: studentPages },
   { element: <RequireAuth roles={['OWNER', 'TEACHER']} />, children: teachingPages },
   { element: <RequireAuth roles={['OWNER']} />, children: ownerPages },
   {

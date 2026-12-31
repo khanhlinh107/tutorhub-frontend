@@ -30,6 +30,11 @@ export function hasCenterFeatures(organization: Me['organization']): boolean {
   return organization?.model === 'CENTER' && organization.plan.features.includes('MULTI_TEACHER')
 }
 
+/** Whether grading is the user's own work. The owner of a center leaves it to the teachers. */
+export function gradesWork(me: Me | null): boolean {
+  return me?.role === 'TEACHER' || (me?.role === 'OWNER' && !hasCenterFeatures(me.organization))
+}
+
 /** Bank identification numbers used by VietQR. */
 export const BANKS: Record<string, string> = {
   '970405': 'Agribank',

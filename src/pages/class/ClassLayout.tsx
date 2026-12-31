@@ -29,7 +29,7 @@ export function ClassLayout() {
       <Link to="/classes">← Danh sách lớp</Link>
     </p>
   )
-  if (query.isError) {
+  if (query.isLoadingError) {
     return (
       <section className="card">
         <h1>Không mở được lớp</h1>
@@ -43,6 +43,8 @@ export function ClassLayout() {
     { to: '.', label: 'Học sinh' },
     { to: 'schedule', label: 'Lịch học' },
     { to: 'attendance', label: 'Chuyên cần' },
+    { to: 'assignments', label: 'Bài tập' },
+    { to: 'materials', label: 'Tài liệu' },
     ...(isOwner
       ? [
           { to: 'tuition', label: 'Học phí' },

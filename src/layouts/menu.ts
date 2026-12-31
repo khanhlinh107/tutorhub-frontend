@@ -24,6 +24,18 @@ export function menuFor({ role, organization }: Me): MenuGroup[] {
   if (role === 'SUPER_ADMIN') {
     return [{ items: [HOME, { to: '/admin/organizations', label: 'Các đơn vị', icon: 'organizations', tab: true }] }]
   }
+  if (role === 'STUDENT') {
+    return [
+      {
+        items: [
+          { ...HOME, label: 'Hôm nay' },
+          { to: '/my/schedule', label: 'Lịch học', icon: 'calendar', tab: true },
+          { to: '/my/homework', label: 'Bài tập', icon: 'homework', tab: true },
+          { to: '/my/materials', label: 'Tài liệu', icon: 'folder', tab: true },
+        ],
+      },
+    ]
+  }
   if (role !== 'OWNER' && role !== 'TEACHER') return [{ items: [HOME] }]
   const isOwner = role === 'OWNER'
   const groups: MenuGroup[] = [
@@ -34,6 +46,8 @@ export function menuFor({ role, organization }: Me): MenuGroup[] {
         { to: '/classes', label: 'Lớp học', icon: 'school', tab: !isOwner },
         { to: '/schedule', label: 'Lịch học', icon: 'calendar', tab: true },
         { to: '/attendance', label: 'Điểm danh', icon: 'check' },
+        { to: '/assignments', label: 'Bài tập', icon: 'homework', tab: !isOwner },
+        { to: '/materials', label: 'Tài liệu', icon: 'folder' },
       ],
     },
     { title: 'Con người', items: [{ to: '/students', label: 'Học sinh', icon: 'students', tab: isOwner }] },

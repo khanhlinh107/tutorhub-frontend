@@ -1,8 +1,14 @@
-import { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
+import { AxiosError, type AxiosProgressEvent, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
 import { apiClient, setSession } from '../lib/api/client'
 
 type Reply = { status?: number; data?: unknown }
-export type Handler = (request: { body: unknown; params: unknown; token: string | undefined }) => Reply
+export type Handler = (request: {
+  body: unknown
+  params: unknown
+  token: string | undefined
+  /** Tells the page which part of an upload has arrived, 0 to 1. */
+  onProgress: (part: number) => void
+}) => Reply | Promise<Reply>
 
 /**
  * Replaces only the network layer, so interceptors, refresh and error handling run for real.
@@ -15,11 +21,12 @@ export function fakeServer(handlers: Record<string, Handler>) {
     const key = `${config.method?.toUpperCase()} ${config.url}`
     calls.push(key)
     const authorization = config.headers.get('Authorization')
-    const { status = 200, data = {} } = handlers[key]?.({
+    const { status = 200, data = {} } = (await handlers[key]?.({
       body: typeof config.data === 'string' ? JSON.parse(config.data) : config.data,
       params: config.params,
       token: typeof authorization === 'string' ? authorization.replace('Bearer ', '') : undefined,
-    }) ?? { status: 404, data: { code: 'NOT_FOUND' } }
+      onProgress: (progress) => config.onUploadProgress?.({ progress } as AxiosProgressEvent),
+    })) ?? { status: 404, data: { code: 'NOT_FOUND' } }
     const response = { data, status, statusText: '', headers: {}, config } as AxiosResponse
     if (status >= 400) throw new AxiosError('HTTP error', undefined, config, null, response)
     return response

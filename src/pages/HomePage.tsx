@@ -4,9 +4,11 @@ import { QueryState } from '../components/QueryState'
 import { MODEL_LABELS, PLAN_LABELS, ROLE_LABELS } from '../features/auth/api'
 import { useAuth } from '../features/auth/authContext'
 import { TodayLessons } from '../features/attendance/TodayLessons'
-import { organizationApi } from '../features/organization/api'
+import { WaitingWork } from '../features/assignments/WaitingWork'
+import { gradesWork, organizationApi } from '../features/organization/api'
+import { myStudents } from '../features/portal/api'
+import { StudentHome } from '../features/portal/StudentHome'
 import { pendingRegistrations } from '../features/registrations/api'
-import { studentApi } from '../features/students/api'
 import { StudentRow } from '../features/students/StudentRow'
 import { formatDate } from '../lib/form'
 
@@ -23,12 +25,14 @@ export function HomePage() {
   })
   const pending = useQuery({ ...pendingRegistrations, enabled: me?.role === 'OWNER' })
   if (!me) return null
+  if (me.role === 'STUDENT') return <StudentHome me={me} />
   const { organization } = me
 
   return (
     <>
       <h1>Xin chào, {me.fullName}</h1>
       {(me.role === 'OWNER' || me.role === 'TEACHER') && <TodayLessons />}
+      {gradesWork(me) && <WaitingWork />}
       {organization && (
         <section className="card">
           <h2>{organization.name}</h2>
@@ -69,22 +73,16 @@ export function HomePage() {
           </dl>
         </section>
       )}
-      {(me.role === 'PARENT' || me.role === 'STUDENT') && <MyStudents isParent={me.role === 'PARENT'} />}
+      {me.role === 'PARENT' && <Children />}
     </>
   )
 }
 
-/** The backend returns only linked children, or the student's own profile. */
-function MyStudents({ isParent }: { isParent: boolean }) {
-  const query = useQuery({
-    queryKey: ['students', 'mine'],
-    queryFn: () => studentApi.search({ page: 0, size: 100 }),
-    select: (page) => page.items,
-  })
+function Children() {
   return (
     <section className="card">
-      <h2>{isParent ? 'Con của bạn' : 'Hồ sơ của bạn'}</h2>
-      <QueryState query={query} empty="Chưa có hồ sơ nào được liên kết. Hãy liên hệ lớp học.">
+      <h2>Con của bạn</h2>
+      <QueryState query={useQuery(myStudents)} empty="Chưa có hồ sơ nào được liên kết. Hãy liên hệ lớp học.">
         {(items) => (
           <ul className="list">
             {items.map((student) => (

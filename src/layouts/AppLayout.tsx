@@ -10,6 +10,8 @@ import { menuFor, type MenuItem } from './menu'
 import { MenuCount } from './MenuCount'
 import { useMenuCounts } from './useMenuCounts'
 
+const MORE: MenuItem = { to: '/more', label: 'Thêm', icon: 'more' }
+
 export function AppLayout() {
   const { me } = useAuth()
   const isPhone = useIsPhone()
@@ -87,13 +89,15 @@ function MenuLink({ item, count }: { item: MenuItem; count?: number }) {
 }
 
 function TabBar({ me }: { me: Me }) {
-  const tabs: MenuItem[] = menuFor(me)
-    .flatMap((group) => group.items)
-    .filter((item) => item.tab)
+  const counts = useMenuCounts(me)
+  const items = menuFor(me).flatMap((group) => group.items)
+  const tabs = items.filter((item) => item.tab)
+  // A full bar without anything left over needs no "Thêm"; the picture at the top leads to the account.
+  const hasMore = tabs.length < items.length || tabs.length < 4
   return (
     <nav aria-label="Menu chính" className="tab-bar">
-      {[...tabs, { to: '/more', label: 'Thêm', icon: 'more' } satisfies MenuItem].map((item) => (
-        <MenuLink key={item.to} item={{ ...item, label: item.shortLabel ?? item.label }} />
+      {[...tabs, ...(hasMore ? [MORE] : [])].map((item) => (
+        <MenuLink key={item.to} item={{ ...item, label: item.shortLabel ?? item.label }} count={counts[item.to]} />
       ))}
     </nav>
   )
